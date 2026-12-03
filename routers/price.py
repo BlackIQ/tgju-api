@@ -1,15 +1,14 @@
 # Libs
 # import json  # JSON
 
-from fastapi import APIRouter  # , HTTPException  # FastAPI
+from fastapi import APIRouter  # FastAPI
 
+from schemas.price import PriceItem, PriceCategory  # Schema: Price
 # Application
 # from core.redis_async import redis  # Core: Redis
-from schemas.price import PriceItem, PriceCategory  # Schema: Price
 from scrap.tgju import (
     get_currency_prices,
     get_gold_prices,
-    get_oil_prices,
 )  # Scrap: TGJU
 
 # Router
@@ -154,99 +153,3 @@ async def gold():
     # return response
 
     return await get_gold_prices()
-
-
-@router.get("/oil", response_model=list[PriceCategory])
-async def oil():
-    """
-    ### Example:
-
-    Here I put an example for you.
-
-    ```json
-    [
-      {
-        "title": "نفت و انرژی",
-        "prices": [
-          {
-            "title": "نفت برنت",
-            "price": "98.341",
-            "key": "energy-brent-oil",
-            "status": "high",
-            "low_price": "96.803",
-            "high_price": "99.162"
-          },
-          {
-            "title": "نفت خام (WTI)",
-            "price": "94.349",
-            "key": "energy-crude-oil",
-            "status": "high",
-            "low_price": "92.206",
-            "high_price": "94.585"
-          }
-        ]
-      },
-      {
-        "title": "نفت آمریکا",
-        "prices": []
-      },
-      {
-        "title": "نفت ایران",
-        "prices": []
-      },
-      {
-        "title": "انرژی",
-        "prices": [
-          {
-            "title": "برق بریتانیا",
-            "price": "141.78",
-            "key": "commodities-gbrelepri-com",
-            "status": "high",
-            "low_price": "141.78",
-            "high_price": "141.78"
-          },
-          {
-            "title": "انرژی بادی",
-            "price": "23.67",
-            "key": "انرژی-باد",
-            "status": null,
-            "low_price": "23.64",
-            "high_price": "23.78"
-          },
-          {
-            "title": "انرژی هسته ای",
-            "price": "46.32",
-            "key": "nuclear_energy",
-            "status": "high",
-            "low_price": "46.32",
-            "high_price": "46.68"
-          },
-          {
-            "title": "انرژی خورشیدی",
-            "price": "48.04",
-            "key": "solar_energy",
-            "status": "high",
-            "low_price": "48.04",
-            "high_price": "48.04"
-          }
-        ]
-      }
-    ]
-    ```
-    """
-
-    # data = await redis.get("tgju:oil")
-
-    # if data == None:
-    #     raise HTTPException(
-    #         status_code=503,
-    #         detail="Oil price cache is unavailable.",
-    #     )
-
-    # prices = json.loads(data)
-
-    # response = [PriceCategory.model_validate(item) for item in prices]
-
-    # return response
-
-    return await get_oil_prices()
