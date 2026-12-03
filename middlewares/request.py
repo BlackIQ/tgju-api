@@ -14,9 +14,9 @@ from models.request import Request as RequestLog  # Model: Request
 # The Request Middleware
 class RequestMiddleware(BaseHTTPMiddleware):
     async def dispatch(
-        self,
-        request: Request,
-        call_next,
+            self,
+            request: Request,
+            call_next,
     ) -> Response:
         start_time = time.perf_counter()
 
