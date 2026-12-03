@@ -11,7 +11,6 @@ celery = Celery(
     backend=settings.redis_url,
 )
 
-
 # Config Celery
 celery.conf.update(
     task_serializer="json",
