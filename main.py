@@ -3,7 +3,7 @@ from fastapi import FastAPI  # FastAPI
 from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
 
 # Application
-from middlewares.request import RequestMiddleware  # Middleware: Request
+from dependencies.request import RequestMiddleware  # Dependencies: Request
 from routers import price  # Routers: Price
 
 # FastAPI instance
@@ -27,18 +27,13 @@ app.add_middleware(
     allow_credentials=True,
     allow_origins=[
         "https://tgju.amirhossein.info",
-        "http://localhost:3000",
-        "http://127.0.0.1:8000",
-        "http://localhost:8000",
-        "http://127.0.0.1:3000",
     ],
-    allow_methods=["GET", "OPTIONS"],
+    allow_methods=["*"],
     allow_headers=["*"],
 )
 
 # Request Log Middleware
 app.add_middleware(RequestMiddleware)
-
 
 # Routers
 app.include_router(price.router, prefix="/api")
