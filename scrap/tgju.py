@@ -1,7 +1,9 @@
-import httpx
-from bs4 import BeautifulSoup
+# Libs
+import httpx  # HTTPX
+from bs4 import BeautifulSoup  # Beautiful Soup
 
-from schemas.price import PriceItem, PriceCategory
+# Application
+from schemas.price import PriceItem, PriceCategory  # Schemas: Price
 
 HEADERS = {
     "User-Agent": (
@@ -15,14 +17,13 @@ HEADERS = {
 
 CURRENCY_URL = "https://www.tgju.org/currency"
 GOLD_URL = "https://www.tgju.org/gold-chart"
-OIL_URL = "https://www.tgju.org/energy"
 
 
 async def _get_soup(url: str) -> BeautifulSoup:
     async with httpx.AsyncClient(
-        headers=HEADERS,
-        follow_redirects=True,
-        timeout=20,
+            headers=HEADERS,
+            follow_redirects=True,
+            timeout=20,
     ) as client:
         response = await client.get(url)
         response.raise_for_status()
@@ -96,26 +97,6 @@ async def get_currency_prices() -> list[PriceItem]:
 
 async def get_gold_prices() -> list[PriceCategory]:
     soup = await _get_soup(GOLD_URL)
-
-    categories: list[PriceCategory] = []
-
-    for table in soup.select("table.market-table"):
-        category_title = table.find("th").get_text(strip=True)
-
-        prices = [parse_price_row(row) for row in get_price_rows(table)]
-
-        categories.append(
-            PriceCategory(
-                title=category_title,
-                prices=prices,
-            )
-        )
-
-    return categories
-
-
-async def get_oil_prices() -> list[PriceCategory]:
-    soup = await _get_soup(OIL_URL)
 
     categories: list[PriceCategory] = []
 
