@@ -1,7 +1,8 @@
-from pydantic import BaseModel
+# Application
+from base.schema import BaseSchema  # Base: Schema
 
 
-class PriceItem(BaseModel):
+class PriceItem(BaseSchema):
     title: str
     price: str
     key: str
@@ -10,6 +11,6 @@ class PriceItem(BaseModel):
     high_price: str | None = None
 
 
-class PriceCategory(BaseModel):
+class PriceCategory(BaseSchema):
     title: str
     prices: list[PriceItem]
