@@ -5,18 +5,18 @@ description = "TGJU scrapper"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "alembic>=1.19.1",
+    "alembic==1.20.1",
     "bs4>=0.0.2",
     "celery-types>=0.26.0",
-    "celery[redis]>=5.3.1",
-    "fastapi[standard]>=0.143.3",
-    "httpx>=0.28.1",
+    "celery[redis]==5.7.0",
+    "fastapi[standard]==0.165.0",
+    "httpx==0.29.0",
     "psycopg2-binary>=2.9.12",
-    "pydantic>=2.14.1",
-    "pydantic-settings>=2.14.2",
-    "redis>=8.1.0",
-    "sqlalchemy>=2.0.52",
-    "starlette>=1.8.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.3",
+    "redis==8.2.0",
+    "sqlalchemy==2.1.9",
+    "starlette==1.10.0",
 ]
 
 [tool.fastapi]
