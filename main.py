@@ -33,7 +33,7 @@ app.add_middleware(
 )
 
 # Request Log Middleware
-# app.add_middleware(RequestMiddleware)
+app.add_middleware(RequestMiddleware)
 
 # Routers
 app.include_router(price.router, prefix="/api")
