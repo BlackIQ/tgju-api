@@ -128,6 +128,26 @@ Currently this app only supports **Currency** and **Gold**. So, checkout example
 
 > Notebooks are removed. But soon they'll be here again.
 
+## How to run
+
+Here is how to run the app. Remember to create network:
+
+```shell
+docker network create tgju-network
+```
+
+### Database
+
+```shell
+docker compose -p tgju-databases up -d -f compose.database.yml
+```
+
+### Celery
+
+```shell
+docker compose -p tgju-celery up -d -f compose.celery.yml
+```
+
 ---
 
 Thanks to @fatehi-develop for his idea about how, high and status.
