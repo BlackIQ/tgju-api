@@ -1,5 +1,5 @@
 # Use a minimal Python base image
-FROM python:3.14-slim
+FROM python:3.13-slim
 
 # UV
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/

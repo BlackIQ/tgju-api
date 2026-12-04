@@ -139,13 +139,13 @@ docker network create tgju-network
 ### Database
 
 ```shell
-docker compose -p tgju-databases up -d -f compose.database.yml
+docker compose -p tgju-databases -f compose.database.yml up -d
 ```
 
 ### Celery
 
 ```shell
-docker compose -p tgju-celery up -d -f compose.celery.yml
+docker compose -p tgju-celery -f compose.celery.yml up -d
 ```
 
 ---
