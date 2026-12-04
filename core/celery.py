@@ -4,7 +4,7 @@ from celery import Celery  # Celery
 # Application
 from core.settings import settings  # Core: Settings
 
-# Celery jooooon
+# Celery setup
 celery = Celery(
     "tgju",
     broker=settings.rabbitmq_url,
