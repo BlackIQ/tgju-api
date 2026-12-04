@@ -7,9 +7,13 @@ COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 # Set the working directory inside the container
 WORKDIR /app
 
-# Install dependencies
+# Copy dependencies file
 COPY pyproject.toml uv.lock ./
+
+# Install dependencies
 RUN uv sync --locked
 
 # Copy the code into the container
 COPY . .
+
+RUN chmod +x /app/entrypoint.sh /app/migration.sh
