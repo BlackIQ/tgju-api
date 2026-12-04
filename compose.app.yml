@@ -1,0 +1,19 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tgju-api
+    restart: unless-stopped
+    command: uv run fastapi run
+    networks:
+      - tgju-network
+    environment:
+      POSTGRESQL_URL: ${POSTGRESQL_URL}
+      REDIS_URL: ${REDIS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+
+
+networks:
+  tgju-network:
+    external: true
