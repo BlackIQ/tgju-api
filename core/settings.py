@@ -4,7 +4,7 @@ from pydantic_settings import BaseSettings, SettingsConfigDict  # Pydantic Setti
 
 # Settings class
 class Settings(BaseSettings):
-    # Database
+    # PostgreSQL
     postgresql_url: str = ""
 
     # Redis
