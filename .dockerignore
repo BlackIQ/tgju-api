@@ -4,6 +4,8 @@
 # Ignore virtual environment directories
 .venv/
 .env
+.env.*
+!.env.example
 
 # Ignore development and local configuration files
 instance/
