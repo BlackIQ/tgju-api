@@ -13,6 +13,18 @@ services:
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
 
+  webserver:
+    build:
+      context: nginx
+      dockerfile: Dockerfile
+    container_name: tgju-webserver
+    restart: unless-stopped
+    networks:
+      - tgju-network
+    ports:
+      - "443:443"
+      - "80:80"
+
 
 networks:
   tgju-network:
