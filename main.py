@@ -13,14 +13,13 @@ from routers import price  # Routers: Price
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    # Startup
     await redis.ping()
 
-    yield
-
-    # Shutdown
-    await redis.aclose()
-    await engine.dispose()
+    try:
+        yield
+    finally:
+        await redis.aclose()
+        await engine.dispose()
 
 
 # FastAPI instance
