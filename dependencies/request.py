@@ -34,7 +34,7 @@ class RequestMiddleware(BaseHTTPMiddleware):
         method = request.method
         endpoint = request.url.path
 
-        ip_address = request.client.host if request.client else None
+        ip_address = request.headers.get("X-Real-IP")
         user_agent = request.headers.get("User-Agent")
         client_id = request.headers.get("X-Client-ID")
 
