@@ -12,6 +12,9 @@ services:
       POSTGRESQL_URL: ${POSTGRESQL_URL}
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
 
   webserver:
     build:
@@ -24,6 +27,20 @@ services:
     ports:
       - "443:443"
       - "80:80"
+
+  migrate:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tgju-migrate
+    restart: no
+    command: [ "/app/scripts/migration.sh" ]
+    networks:
+      - tgju-network
+    environment:
+      POSTGRESQL_URL: ${POSTGRESQL_URL}
+      REDIS_URL: ${REDIS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
 
 
 networks:
