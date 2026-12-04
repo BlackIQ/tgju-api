@@ -19,14 +19,25 @@ CURRENCY_URL = "https://www.tgju.org/currency"
 GOLD_URL = "https://www.tgju.org/gold-chart"
 
 
-async def _get_soup(url: str) -> BeautifulSoup:
-    async with httpx.AsyncClient(
-            headers=HEADERS,
-            follow_redirects=True,
-            timeout=20,
-    ) as client:
-        response = await client.get(url)
-        response.raise_for_status()
+def create_client() -> httpx.AsyncClient:
+    return httpx.AsyncClient(
+        headers=HEADERS,
+        follow_redirects=True,
+        timeout=httpx.Timeout(
+            30.0,
+            connect=5.0,
+        ),
+        limits=httpx.Limits(
+            max_connections=10,
+            max_keepalive_connections=5,
+            keepalive_expiry=30.0,
+        ),
+    )
+
+
+async def _get_soup(client: httpx.AsyncClient, url: str) -> BeautifulSoup:
+    response = await client.get(url)
+    response.raise_for_status()
 
     return BeautifulSoup(response.text, "html.parser")
 
@@ -85,8 +96,8 @@ def get_price_rows(table):
     return table.select("tbody > tr:not(.market-cat-title-tr)")
 
 
-async def get_currency_prices() -> list[PriceItem]:
-    soup = await _get_soup(CURRENCY_URL)
+async def get_currency_prices(client: httpx.AsyncClient) -> list[PriceItem]:
+    soup = await _get_soup(client, CURRENCY_URL)
 
     return [
         parse_price_row(row)
@@ -95,15 +106,18 @@ async def get_currency_prices() -> list[PriceItem]:
     ]
 
 
-async def get_gold_prices() -> list[PriceCategory]:
-    soup = await _get_soup(GOLD_URL)
+async def get_gold_prices(client: httpx.AsyncClient) -> list[PriceCategory]:
+    soup = await _get_soup(client, GOLD_URL)
 
     categories: list[PriceCategory] = []
 
     for table in soup.select("table.market-table"):
         category_title = table.find("th").get_text(strip=True)
 
-        prices = [parse_price_row(row) for row in get_price_rows(table)]
+        prices = [
+            parse_price_row(row)
+            for row in get_price_rows(table)
+        ]
 
         categories.append(
             PriceCategory(
