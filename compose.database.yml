@@ -24,8 +24,7 @@ services:
       - "9763:6379"
     volumes:
       - ./.data/redis:/data
-    environment:
-      REDIS_PASSWORD: ${REDIS_PASSWORD}
+    command: redis-server --requirepass ${REDIS_PASSWORD}
 
   rabbitmq:
     image: rabbitmq:3.12-management
