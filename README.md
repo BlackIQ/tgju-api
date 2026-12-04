@@ -145,7 +145,7 @@ docker compose -p tgju-celery -f compose.celery.yml up -d
 ### Application + WebServer
 
 ```shell
-docker compose -p tgju-api -f compose.app up -d
+docker compose -p tgju-api -f compose.app.yml up -d
 ```
 
 ---
