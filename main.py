@@ -1,23 +1,10 @@
 # Libs
-from contextlib import asynccontextmanager  # Context
-
 from fastapi import FastAPI  # FastAPI
 from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
 
 # Application
-from core.database import engine  # Core: Database
-from core.redis import redis  # Core: Redis
 from dependencies.request import RequestMiddleware  # Dependencies: Request
 from routers import price  # Routers: Price
-
-
-@asynccontextmanager
-async def lifespan():
-    yield
-
-    await engine.dispose()
-    await redis.aclose()
-
 
 # FastAPI instance
 app: FastAPI = FastAPI(
@@ -32,7 +19,6 @@ app: FastAPI = FastAPI(
     openapi_tags=[
         {"name": "Price", "description": "TGJU scrapper endpoints for Gold & Currency"},
     ],
-    lifespan=lifespan
 )
 
 # CORS Middleware
