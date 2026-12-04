@@ -5,8 +5,8 @@ from fastapi import FastAPI  # FastAPI
 from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
 
 # Application
+from core.cache import redis  # Core: Cache
 from core.database import engine  # Core: Database
-from core.redis import redis  # Core: Redis
 from dependencies.request import RequestMiddleware  # Dependencies: Request
 from routers import price  # Routers: Price
 
