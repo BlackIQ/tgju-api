@@ -1,27 +1,13 @@
 services:
-  api:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: tgju-api
-    restart: always
-    command: uv run fastapi run
-    networks:
-      - application-network
-    environment:
-      POSTGRESQL_URL: ${POSTGRESQL_URL}
-      REDIS_URL: ${REDIS_URL}
-      RABBITMQ_URL: ${RABBITMQ_URL}
-
   worker:
     build:
       context: .
       dockerfile: Dockerfile
     container_name: tgju-worker
-    restart: always
+    restart: unless-stopped
     command: uv run celery -A core.celery:celery worker --loglevel=INFO
     networks:
-      - application-network
+      - tgju-network
     environment:
       POSTGRESQL_URL: ${POSTGRESQL_URL}
       REDIS_URL: ${REDIS_URL}
@@ -32,15 +18,16 @@ services:
       context: .
       dockerfile: Dockerfile
     container_name: tgju-beat
-    restart: always
+    restart: unless-stopped
     command: uv run celery -A core.celery:celery beat --loglevel=INFO
     networks:
-      - application-network
+      - tgju-network
     environment:
       POSTGRESQL_URL: ${POSTGRESQL_URL}
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
 
+
 networks:
-  application-network:
+  tgju-network:
     external: true
