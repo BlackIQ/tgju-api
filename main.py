@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
 from core.cache import redis  # Core: Cache
 from core.database import engine  # Core: Database
 from dependencies.request import RequestMiddleware  # Dependencies: Request
-from routers import price  # Routers: Price
+from routers import price  # Routers
 
 
 @asynccontextmanager

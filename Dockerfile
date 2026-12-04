@@ -16,4 +16,4 @@ RUN uv sync --locked
 # Copy the code into the container
 COPY . .
 
-RUN chmod +x /app/entrypoint.sh /app/migration.sh
+RUN chmod +x scripts/*.sh

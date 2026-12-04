@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     container_name: tgju-worker
     restart: unless-stopped
-    command: uv run celery -A core.celery:celery worker --loglevel=INFO
+    command: [ "/app/scripts/worker.sh" ]
     networks:
       - tgju-network
     environment:
@@ -19,7 +19,7 @@ services:
       dockerfile: Dockerfile
     container_name: tgju-beat
     restart: unless-stopped
-    command: uv run celery -A core.celery:celery beat --loglevel=INFO
+    command: [ "/app/scripts/beat.sh" ]
     networks:
       - tgju-network
     environment:
