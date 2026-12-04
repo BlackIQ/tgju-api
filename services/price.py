@@ -2,16 +2,16 @@
 import json  # JSON
 
 import httpx  # HTTPX
+from redis.asyncio import Redis  # Redis
 
 # Application
-from core.redis import redis  # Core: Redis
 from scrap.tgju import (
     get_currency_prices,
     get_gold_prices,
 )  # Scrapper: TGJU
 
 
-async def currency(client: httpx.AsyncClient):
+async def currency(client: httpx.AsyncClient, redis: Redis):
     data = await get_currency_prices(client)
 
     prices = json.dumps(
@@ -22,7 +22,7 @@ async def currency(client: httpx.AsyncClient):
     await redis.set("tgju:currency", prices)
 
 
-async def gold(client: httpx.AsyncClient):
+async def gold(client: httpx.AsyncClient, redis: Redis):
     data = await get_gold_prices(client)
 
     prices = json.dumps(
