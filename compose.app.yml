@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     container_name: tgju-api
     restart: unless-stopped
-    command: uv run fastapi run
+    command: [ "/app/entrypoint.sh" ]
     networks:
       - tgju-network
     environment:
