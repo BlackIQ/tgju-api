@@ -142,6 +142,12 @@ docker network create tgju-network
 docker compose -p tgju-celery -f compose.celery.yml up -d
 ```
 
+### Application + WebServer
+
+```shell
+docker compose -p tgju-api -f compose.app up -d
+```
+
 ---
 
 Thanks to @fatehi-develop for his idea about how, high and status.
