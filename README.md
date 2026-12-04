@@ -136,12 +136,6 @@ Here is how to run the app. Remember to create network:
 docker network create tgju-network
 ```
 
-### Database
-
-```shell
-docker compose -p tgju-databases -f compose.database.yml up -d
-```
-
 ### Celery
 
 ```shell
