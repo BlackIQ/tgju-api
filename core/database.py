@@ -1,12 +1,20 @@
 # Libs
-from sqlalchemy import create_engine  # SQLAlchemy
-from sqlalchemy.orm import sessionmaker  # SQLAlchemy ORM
+from sqlalchemy.ext.asyncio import create_async_engine, async_sessionmaker, AsyncSession  # SQLAlchemy Async
 
 # Application
 from core.settings import settings  # Core: Settings
 
 # Create Engine
-engine = create_engine(settings.postgresql_url, pool_pre_ping=True)
+engine = create_async_engine(
+    settings.postgresql_url,
+    pool_pre_ping=True,
+)
 
 # Create Session
-session = sessionmaker(bind=engine, autoflush=False, autocommit=False)
+session = async_sessionmaker(
+    bind=engine,
+    autocommit=False,
+    autoflush=False,
+    expire_on_commit=False,
+    class_=AsyncSession
+)
