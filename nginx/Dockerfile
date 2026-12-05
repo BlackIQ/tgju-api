@@ -3,7 +3,7 @@ FROM nginx:1.31-trixie
 
 # Switch Debian repository
 RUN sed -i \
-    's|deb.debian.org/debian|ftp.tr.debian.org/debian|g' \
+    's|http://deb.debian.org|https://deb.debian.org|g' \
     /etc/apt/sources.list.d/debian.sources
 
 # Install libs
