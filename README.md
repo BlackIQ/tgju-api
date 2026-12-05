@@ -4,7 +4,7 @@ An API to scrap [tgju.org](https://www.tgju.org) and share it with you written i
 
 ## Docs
 
-As this is a **FastAPI** application, you can checkout both Swagger and Redoc documentations.
+As this is a **FastAPI** application, you can check out both Swagger and Redoc documentations.
 
 - [Open Redoc](https://tgju.amirhossein.info/redoc).
 - [Open Swagger](https://tgju.amirhossein.info/docs).
@@ -124,6 +124,28 @@ Currently this app only supports **Currency** and **Gold**. So, checkout example
 ]
 ```
 
+## API behavior
+
+- Prices are scraped every **15 seconds** and cached in Redis for **60 seconds**.
+- If the cache is missing or expired, `/api/price/currency` and `/api/price/gold` respond with **503** instead of
+  serving stale data.
+- Every response includes an **`X-Request-ID`** header; the same ID is stored with the request log.
+- Liveness probe: **`GET /api/health/live`** → `{"live": true}`.
+
+## Environment
+
+Copy the example and fill in the values. The three URLs are **required** — the app refuses to start without them.
+
+```shell
+cp .env.example .env
+```
+
+| Variable         | Required | Description                                          |
+|------------------|----------|------------------------------------------------------|
+| `POSTGRESQL_URL` | Yes      | Async PostgreSQL URL (`postgresql+asyncpg://...`)    |
+| `REDIS_URL`      | Yes      | Redis URL, used for price caching and Celery backend |
+| `RABBITMQ_URL`   | Yes      | RabbitMQ URL, used as the Celery broker              |
+
 ## How to run
 
 Here is how to run the app. Remember to create network:
@@ -144,4 +166,42 @@ docker compose -p tgju-celery -f compose.celery.yml up -d
 
 ```shell
 docker compose -p tgju-api -f compose.app.yml up -d
+```
+
+## Local development
+
+I consume that you cloned the repository. Sync dependencies:
+
+```shell
+uv sync
+```
+
+Then change variables:
+
+```shell
+cp .env.example .env
+```
+
+## Application
+
+Only the API:
+
+```shell
+uv run fastapi run
+```
+
+## Celery
+
+For Celery, you need to open 2 sessions like TMUX and run worker + beat.
+
+Worker:
+
+```shell
+uv run celery -A core.celery:celery worker --loglevel=INFO
+```
+
+Beat:
+
+```shell
+uv run celery -A core.celery:celery beat --loglevel=INFO
 ```
