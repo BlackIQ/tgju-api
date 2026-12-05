@@ -1609,8 +1609,8 @@ dev = [
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = "==1.20.1" },
-    { name = "asyncpg", specifier = ">=0.32.0" },
-    { name = "beautifulsoup4", specifier = ">=4.15.0" },
+    { name = "asyncpg", specifier = "==0.32.0" },
+    { name = "beautifulsoup4", specifier = "==4.15.0" },
     { name = "celery", extras = ["redis"], specifier = "==5.7.0" },
     { name = "fastapi", extras = ["standard"], specifier = "==0.165.1" },
     { name = "httpx", specifier = "==0.29.0" },
