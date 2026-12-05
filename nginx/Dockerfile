@@ -1,5 +1,5 @@
 # Nginx
-FROM nginx:1.30-trixie
+FROM nginx:1.31-trixie
 
 # Install libs
 RUN apt-get update \
