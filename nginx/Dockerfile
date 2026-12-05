@@ -2,7 +2,7 @@
 FROM nginx:1.31-trixie
 
 # Install libs
-RUN apt-get update \
+RUN apt-get update -y \
     && apt-get install -y --no-install-recommends curl procps \
     && rm -rf /var/lib/apt/lists/*
 
