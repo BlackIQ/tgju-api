@@ -69,7 +69,7 @@ async def currency():
 
     data = await redis.get("tgju:currency")
 
-    if data == None:
+    if data is None:
         raise HTTPException(
             status_code=503,
             detail="Currency price cache is unavailable.",
@@ -134,7 +134,7 @@ async def gold():
 
     data = await redis.get("tgju:gold")
 
-    if data == None:
+    if data is None:
         raise HTTPException(
             status_code=503,
             detail="Gold price cache is unavailable.",
