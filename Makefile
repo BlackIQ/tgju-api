@@ -14,8 +14,8 @@ up: network
 	$(COMPOSE_CELERY) up -d
 
 down:
-	$(COMPOSE_CELERY) down
 	$(COMPOSE_APP) down
+	$(COMPOSE_CELERY) down
 
 build:
 	$(COMPOSE_APP) build
