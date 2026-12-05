@@ -124,10 +124,6 @@ Currently this app only supports **Currency** and **Gold**. So, checkout example
 ]
 ```
 
-## Notebook
-
-> Notebooks are removed. But soon they'll be here again.
-
 ## How to run
 
 Here is how to run the app. Remember to create network:
@@ -147,7 +143,3 @@ docker compose -p tgju-celery -f compose.celery.yml up -d
 ```shell
 docker compose -p tgju-api -f compose.app.yml up -d
 ```
-
----
-
-Thanks to @fatehi-develop for his idea about how, high and status.
