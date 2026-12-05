@@ -13,7 +13,7 @@ services:
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
     healthcheck:
-      test: [ ]
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/live" ]
       interval: 30s
       timeout: 5s
       retries: 3

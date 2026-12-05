@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
 from core.cache import redis  # Core: Cache
 from core.database import engine  # Core: Database
 from dependencies.request import RequestMiddleware  # Dependencies: Request
-from routers import price  # Routers
+from routers import health, price  # Routers
 
 
 @asynccontextmanager
@@ -33,6 +33,7 @@ app: FastAPI = FastAPI(
         "email": "hi@amirhossein.info",
     },
     openapi_tags=[
+        {"name": "Health", "description": "TGJU scrapper endpoints for liveness"},
         {"name": "Price", "description": "TGJU scrapper endpoints for Gold & Currency"},
     ],
     lifespan=lifespan,
@@ -53,4 +54,5 @@ app.add_middleware(
 app.add_middleware(RequestMiddleware)
 
 # Routers
+app.include_router(health.router, prefix="/api")
 app.include_router(price.router, prefix="/api")

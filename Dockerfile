@@ -1,5 +1,10 @@
 # Use a minimal Python base image
-FROM python:3.13-slim
+FROM python:3.13-trixie
+
+# Install libs
+RUN apt-get update -y
+RUN apt-get install -y --no-install-recommends curl procps
+RUN rm -rf /var/lib/apt/lists/*
 
 # UV
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
