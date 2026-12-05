@@ -13,6 +13,9 @@ class Settings(BaseSettings):
     # RabbitMQ
     rabbitmq_url: str = ""
 
+    # Logging
+    log_level: str = "INFO"
+
     model_config = SettingsConfigDict(env_file=".env")
 
 
