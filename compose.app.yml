@@ -12,6 +12,12 @@ services:
       POSTGRESQL_URL: ${POSTGRESQL_URL}
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -27,6 +33,15 @@ services:
     ports:
       - "443:443"
       - "80:80"
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      api:
+        condition: service_healthy
 
   migrate:
     build:

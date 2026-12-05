@@ -1,12 +1,15 @@
-COMPOSE_APP = docker compose -f compose.app.yml
-COMPOSE_CELERY = docker compose -f compose.celery.yml
+COMPOSE_APP = docker compose -p tgju-api -f compose.app.yml
+COMPOSE_CELERY = docker compose -p tgju-celery -f compose.celery.yml
 
-.PHONY: pull up down build restart logs ps
+.PHONY: pull up down build restart logs ps network
+
+network:
+	docker network inspect tgju-network >/dev/null 2>&1 || docker network create tgju-network
 
 pull:
 	git pull
 
-up:
+up: network
 	$(COMPOSE_APP) up -d
 	$(COMPOSE_CELERY) up -d
 

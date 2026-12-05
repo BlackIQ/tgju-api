@@ -1,5 +1,10 @@
 # Use a minimal Python base image
-FROM python:3.13-slim
+FROM python:3.13-slim-trixie
+
+# Install libs
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends curl procps \
+    && rm -rf /var/lib/apt/lists/*
 
 # UV
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
@@ -11,9 +16,20 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies
-RUN uv sync --locked
+RUN uv sync --locked --no-dev
 
 # Copy the code into the container
 COPY . .
 
+# Permission
 RUN chmod +x scripts/*.sh
+
+# Non root user
+RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser
+RUN chown -R appuser:appuser /app
+
+USER appuser
+
+# Some env stuff
+ENV UV_NO_SYNC=1
+ENV UV_OFFLINE=1
