@@ -132,6 +132,8 @@ Here is how to run the app. Remember to create network:
 docker network create tgju-network
 ```
 
+Or simply run `make up`. It creates the network and sets the project names for you, identical to the commands above.
+
 ### Celery
 
 ```shell
