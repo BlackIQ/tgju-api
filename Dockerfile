@@ -20,7 +20,7 @@ COPY . .
 RUN chmod +x scripts/*.sh
 
 # Non root user
-RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser \
+RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser
 RUN chown -R appuser:appuser /app
 
 # Some env stuff
