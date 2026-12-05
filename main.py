@@ -1,5 +1,8 @@
 # Libs
+import logging  # Logging
+import tomllib  # TOML
 from contextlib import asynccontextmanager  # Context
+from pathlib import Path  # Path
 
 from fastapi import FastAPI  # FastAPI
 from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
@@ -7,12 +10,29 @@ from fastapi.middleware.cors import CORSMiddleware  # FastAPI CORS
 # Application
 from core.cache import redis  # Core: Cache
 from core.database import engine  # Core: Database
+from core.logging import setup_logging  # Core: Logging
 from dependencies.request import RequestMiddleware  # Dependencies: Request
 from routers import health, price  # Routers
+
+setup_logging()
+
+logger = logging.getLogger(__name__)
+
+
+def read_version() -> str:
+    pyproject = Path(__file__).with_name("pyproject.toml")
+
+    with pyproject.open("rb") as file:
+        return tomllib.load(file)["project"]["version"]
+
+
+VERSION: str = read_version()
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    logger.info("Starting TGJU API v%s", VERSION)
+
     await redis.ping()
 
     try:
@@ -20,12 +40,13 @@ async def lifespan(app: FastAPI):
     finally:
         await redis.aclose()
         await engine.dispose()
+        logger.info("TGJU API stopped")
 
 
 # FastAPI instance
 app: FastAPI = FastAPI(
     title="TGJU Scrapper API",
-    version="3.2.0",
+    version=VERSION,
     summary="An API to scrap TGJU website data and share it with you using FastAPI.",
     contact={
         "name": "Amirhossein Mohammadi",
