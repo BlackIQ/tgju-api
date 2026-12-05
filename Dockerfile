@@ -7,7 +7,7 @@ RUN sed -i \
     /etc/apt/sources.list.d/debian.sources
 
 # Install libs
-RUN apt-get update -y \
+RUN apt-get update \
     && apt-get install -y --no-install-recommends curl procps \
     && rm -rf /var/lib/apt/lists/*
 
