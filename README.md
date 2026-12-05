@@ -141,7 +141,7 @@ cp .env.example .env
 ```
 
 | Variable         | Required | Description                                          |
-|------------------|----------|------------------------------------------------------|
+| ---------------- | -------- | ---------------------------------------------------- |
 | `POSTGRESQL_URL` | Yes      | Async PostgreSQL URL (`postgresql+asyncpg://...`)    |
 | `REDIS_URL`      | Yes      | Redis URL, used for price caching and Celery backend |
 | `RABBITMQ_URL`   | Yes      | RabbitMQ URL, used as the Celery broker              |
