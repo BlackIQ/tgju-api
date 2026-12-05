@@ -1,4 +1,5 @@
 # Libs
+import asyncio  # AsyncIO
 import logging  # Logging
 import time  # Time
 import uuid  # UUID
@@ -8,8 +9,7 @@ from starlette.middleware.base import BaseHTTPMiddleware  # Starlette
 from starlette.responses import Response  # Starlette
 
 # Application
-from core.database import session  # Core: Database
-from models.request import Request as RequestLog  # Model: Request
+from core.celery import celery  # Core: Celery
 
 # Logger
 logger = logging.getLogger(__name__)
@@ -57,27 +57,37 @@ class RequestMiddleware(BaseHTTPMiddleware):
         finally:
             response_time = (time.perf_counter() - start_time) * 1000
 
-            try:
-                async with session() as db:
-                    log = RequestLog(
-                        request_id=request_id,
-                        method=method,
-                        endpoint=endpoint,
-                        ip_address=ip_address,
-                        user_agent=user_agent,
-                        client_id=client_id,
-                        status_code=status_code,
-                        response_time=response_time,
-                        error=error,
+            if not endpoint.startswith("/api/health/"):
+                payload = {
+                    "request_id": str(request_id),
+                    "method": method,
+                    "endpoint": endpoint,
+                    "ip_address": ip_address,
+                    "user_agent": user_agent,
+                    "client_id": client_id,
+                    "status_code": status_code,
+                    "response_time": response_time,
+                    "error": error,
+                }
+
+                try:
+                    await asyncio.to_thread(
+                        celery.send_task,
+                        "tgju.log_request",
+                        kwargs={"payload": payload},
+                    )
+                except Exception:
+                    logger.exception(
+                        "Failed to dispatch request log: %s",
+                        request_id,
                     )
 
-                    db.add(log)
-
-                    await db.commit()
-
-            except Exception:
-                logger.exception(
-                    "Failed to save request log: %s",
+            if status_code >= 500:
+                logger.error(
+                    "%s %s -> %s [%s]",
+                    method,
+                    endpoint,
+                    status_code,
                     request_id,
                 )
 
