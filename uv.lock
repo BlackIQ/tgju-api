@@ -1593,7 +1593,6 @@ dependencies = [
     { name = "asyncpg" },
     { name = "beautifulsoup4" },
     { name = "celery", extra = ["redis"] },
-    { name = "celery-types" },
     { name = "fastapi", extra = ["standard"] },
     { name = "httpx" },
     { name = "pydantic" },
@@ -1602,13 +1601,17 @@ dependencies = [
     { name = "sqlalchemy", extra = ["asyncio"] },
 ]
 
+[package.dev-dependencies]
+dev = [
+    { name = "celery-types" },
+]
+
 [package.metadata]
 requires-dist = [
     { name = "alembic", specifier = "==1.20.1" },
     { name = "asyncpg", specifier = ">=0.32.0" },
     { name = "beautifulsoup4", specifier = ">=4.15.0" },
     { name = "celery", extras = ["redis"], specifier = "==5.7.0" },
-    { name = "celery-types", specifier = ">=0.26.0" },
     { name = "fastapi", extras = ["standard"], specifier = "==0.165.1" },
     { name = "httpx", specifier = "==0.29.0" },
     { name = "pydantic", specifier = "==2.14.4" },
@@ -1616,6 +1619,9 @@ requires-dist = [
     { name = "redis", specifier = "==8.2.0" },
     { name = "sqlalchemy", extras = ["asyncio"], specifier = "==2.1.10" },
 ]
+
+[package.metadata.requires-dev]
+dev = [{ name = "celery-types", specifier = ">=0.26.0" }]
 
 [[package]]
 name = "truststore"
