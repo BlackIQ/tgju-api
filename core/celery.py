@@ -23,8 +23,8 @@ celery.conf.update(
 
 # Config Beat
 celery.conf.beat_schedule = {
-    "update-prices-every-30-seconds": {
+    "update-prices-every-15-seconds": {
         "task": "tgju.update_prices",
-        "schedule": 30.0,
+        "schedule": 15.0,
     },
 }
