@@ -15,8 +15,7 @@ dependencies = [
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
     "redis==8.2.0",
-    "sqlalchemy[asyncio]>=2.1.9",
-    "starlette==1.10.0",
+    "sqlalchemy[asyncio]==2.1.10",
 ]
 
 [tool.fastapi]
