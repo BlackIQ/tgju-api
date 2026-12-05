@@ -11,9 +11,14 @@ WORKDIR /app
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies
-RUN uv sync --locked
+RUN uv sync --locked --no-dev
 
 # Copy the code into the container
 COPY . .
 
+# Permission
 RUN chmod +x scripts/*.sh
+
+# Some env stuff
+ENV UV_NO_SYNC=1
+ENV UV_OFFLINE=1
