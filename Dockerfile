@@ -19,6 +19,10 @@ COPY . .
 # Permission
 RUN chmod +x scripts/*.sh
 
+# Non root user
+RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser \
+RUN chown -R appuser:appuser /app
+
 # Some env stuff
 ENV UV_NO_SYNC=1
 ENV UV_OFFLINE=1
