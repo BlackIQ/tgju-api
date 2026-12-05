@@ -1,6 +1,11 @@
 # Use a minimal Python base image
 FROM python:3.13-slim-trixie
 
+# Switch Debian repository
+RUN sed -i \
+    's|deb.debian.org/debian|ftp.tr.debian.org/debian|g' \
+    /etc/apt/sources.list.d/debian.sources
+
 # Install libs
 RUN apt-get update -y \
     && apt-get install -y --no-install-recommends curl procps \

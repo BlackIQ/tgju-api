@@ -1,8 +1,13 @@
 # Nginx
 FROM nginx:1.31-trixie
 
+# Switch Debian repository
+RUN sed -i \
+    's|deb.debian.org/debian|ftp.tr.debian.org/debian|g' \
+    /etc/apt/sources.list.d/debian.sources
+
 # Install libs
-RUN apt-get update -y \
+RUN apt-get update \
     && apt-get install -y --no-install-recommends curl procps \
     && rm -rf /var/lib/apt/lists/*
 
