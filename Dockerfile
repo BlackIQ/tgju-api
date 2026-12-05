@@ -3,7 +3,7 @@ FROM python:3.13-slim-trixie
 
 # Switch Debian repository
 RUN sed -i \
-    's|http://deb.debian.org|https://deb.debian.org|g' \
+    's|deb.debian.org/debian|ftp.tr.debian.org/debian|g' \
     /etc/apt/sources.list.d/debian.sources
 
 # Install libs
