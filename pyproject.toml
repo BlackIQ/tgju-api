@@ -7,7 +7,7 @@ requires-python = ">=3.13"
 dependencies = [
     "alembic==1.20.1",
     "asyncpg>=0.32.0",
-    "bs4>=0.0.2",
+    "beautifulsoup4>=4.15.0",
     "celery-types>=0.26.0",
     "celery[redis]==5.7.0",
     "fastapi[standard]==0.165.1",
