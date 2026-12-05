@@ -19,7 +19,7 @@ async def currency(client: httpx.AsyncClient, redis: Redis):
         ensure_ascii=False,
     )
 
-    await redis.set("tgju:currency", prices)
+    await redis.set("tgju:currency", prices, ex=60)
 
 
 async def gold(client: httpx.AsyncClient, redis: Redis):
@@ -30,4 +30,4 @@ async def gold(client: httpx.AsyncClient, redis: Redis):
         ensure_ascii=False,
     )
 
-    await redis.set("tgju:gold", prices)
+    await redis.set("tgju:gold", prices, ex=60)
