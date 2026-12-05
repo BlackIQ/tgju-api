@@ -5,13 +5,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict  # Pydantic Setti
 # Settings class
 class Settings(BaseSettings):
     # PostgreSQL
-    postgresql_url: str = ""
+    postgresql_url: str
 
     # Redis
-    redis_url: str = ""
+    redis_url: str
 
     # RabbitMQ
-    rabbitmq_url: str = ""
+    rabbitmq_url: str
 
     # Logging
     log_level: str = "INFO"
