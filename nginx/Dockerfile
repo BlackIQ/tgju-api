@@ -1,6 +1,11 @@
 # Nginx
 FROM nginx:latest
 
+# Install libs
+RUN apt-get update -y
+RUN apt-get install -y --no-install-recommends curl
+RUN rm -rf /var/lib/apt/lists/*
+
 # Copy config files
 COPY config/* /etc/nginx/conf.d/
 
