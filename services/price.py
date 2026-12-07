@@ -22,7 +22,7 @@ async def currency(client: httpx.AsyncClient, redis: Redis):
         ensure_ascii=False,
     )
 
-    await redis.set("tgju:currency", prices, ex=120)
+    await redis.set("tgju:currency", prices, ex=60 * 5)
 
     logger.info("Cached %d currency prices", len(data))
 
@@ -35,6 +35,6 @@ async def gold(client: httpx.AsyncClient, redis: Redis):
         ensure_ascii=False,
     )
 
-    await redis.set("tgju:gold", prices, ex=120)
+    await redis.set("tgju:gold", prices, ex=60 * 5)
 
     logger.info("Cached %d gold prices", sum(len(item.prices) for item in data))
