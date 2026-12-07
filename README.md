@@ -126,7 +126,7 @@ Currently this app only supports **Currency** and **Gold**. So, checkout example
 
 ## API behavior
 
-- Prices are scraped every **15 seconds** and cached in Redis for **60 seconds**.
+- Prices are scraped every **30 seconds** and cached in Redis for **90 seconds**.
 - If the cache is missing or expired, `/api/price/currency` and `/api/price/gold` respond with **503** instead of
   serving stale data.
 - Every response includes an **`X-Request-ID`** header; the same ID is stored with the request log.
@@ -141,7 +141,7 @@ cp .env.example .env
 ```
 
 | Variable         | Required | Description                                          |
-| ---------------- | -------- | ---------------------------------------------------- |
+|------------------|----------|------------------------------------------------------|
 | `POSTGRESQL_URL` | Yes      | Async PostgreSQL URL (`postgresql+asyncpg://...`)    |
 | `REDIS_URL`      | Yes      | Redis URL, used for price caching and Celery backend |
 | `RABBITMQ_URL`   | Yes      | RabbitMQ URL, used as the Celery broker              |
