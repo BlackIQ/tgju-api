@@ -1,6 +1,12 @@
 # Libs
 import httpx  # HTTPX
 from bs4 import BeautifulSoup  # Beautiful Soup
+from tenacity import (
+    retry,
+    stop_after_attempt,
+    wait_exponential,
+    retry_if_exception_type,
+)  # Tenacity
 
 # Application
 from schemas.price import PriceItem, PriceCategory  # Schemas: Price
@@ -12,7 +18,7 @@ HEADERS = {
         "AppleWebKit/537.36 "
         "(KHTML, like Gecko) "
         "Chrome/138.0 Safari/537.36"
-    )
+    ),
 }
 
 CURRENCY_URL = "https://www.tgju.org/currency"
@@ -35,6 +41,12 @@ def create_client() -> httpx.AsyncClient:
     )
 
 
+@retry(
+    stop=stop_after_attempt(3),
+    wait=wait_exponential(multiplier=1, min=1, max=8),
+    retry=retry_if_exception_type((httpx.HTTPError, httpx.TimeoutException)),
+    reraise=True,
+)
 async def _get_soup(client: httpx.AsyncClient, url: str) -> BeautifulSoup:
     response = await client.get(url)
     response.raise_for_status()
@@ -123,7 +135,7 @@ async def get_gold_prices(client: httpx.AsyncClient) -> list[PriceCategory]:
             PriceCategory(
                 title=category_title,
                 prices=prices,
-            )
+            ),
         )
 
     return categories
