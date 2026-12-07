@@ -9,14 +9,14 @@ dependencies = [
     "asyncpg==0.32.0",
     "beautifulsoup4==4.15.0",
     "celery[redis]==5.7.0",
-    "fastapi[standard]==0.165.1",
+    "fastapi[standard]==0.165.2",
     "httpx==0.29.0",
     "orjson==3.13.0",
     "pydantic==2.14.4",
     "pydantic-settings==2.16.4",
     "redis==8.2.0",
     "sqlalchemy[asyncio]==2.1.10",
-    "tenacity==9.0.0",
+    "tenacity==9.2.1",
 ]
 
 [dependency-groups]
