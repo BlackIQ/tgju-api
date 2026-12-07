@@ -1,6 +1,5 @@
 # Libs
-import json  # JSON
-
+import orjson  # Fast JSON
 from fastapi import APIRouter, HTTPException  # FastAPI
 
 # Application
@@ -75,7 +74,7 @@ async def currency():
             detail="Currency price cache is unavailable.",
         )
 
-    prices = json.loads(data)
+    prices = orjson.loads(data)
 
     response = [PriceItem.model_validate(item) for item in prices]
 
@@ -140,7 +139,7 @@ async def gold():
             detail="Gold price cache is unavailable.",
         )
 
-    prices = json.loads(data)
+    prices = orjson.loads(data)
 
     response = [PriceCategory.model_validate(item) for item in prices]
 
