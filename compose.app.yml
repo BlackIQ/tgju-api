@@ -1,5 +1,6 @@
 services:
   api:
+    image: tgju-api:deploy
     build:
       context: .
       dockerfile: Dockerfile
@@ -44,6 +45,7 @@ services:
         condition: service_healthy
 
   migrate:
+    image: tgju-api:deploy
     build:
       context: .
       dockerfile: Dockerfile
