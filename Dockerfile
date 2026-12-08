@@ -1,4 +1,25 @@
-# Use a minimal Python base image
+# Frontend Builder
+
+# Node
+FROM node:24-trixie-slim AS frontend-builder
+
+WORKDIR /frontend
+
+# Dependencies
+COPY frontend/package.json frontend/package-lock.json ./
+
+# Install dependencies
+RUN npm ci
+
+# Application
+COPY frontend/ ./
+
+# Build
+RUN npm run build
+
+# Python Application
+
+# Python
 FROM python:3.13-slim-trixie
 
 # Switch Debian repository
@@ -14,27 +35,30 @@ RUN apt-get update \
 # UV
 COPY --from=ghcr.io/astral-sh/uv:latest /uv /uvx /bin/
 
-# Set the working directory inside the container
+# Working directory
 WORKDIR /app
 
-# Copy dependencies file
+# Dependencies
 COPY pyproject.toml uv.lock ./
 
 # Install dependencies
 RUN uv sync --locked --no-dev
 
-# Copy the code into the container
+# Application
 COPY . .
 
+# Frontend build artifacts
+COPY --from=frontend-builder /frontend/dist ./frontend/dist
+
 # Permission
-RUN chmod +x scripts/*.sh
+RUN chmod +x scripts/*.sh entrypoint.sh
 
 # Non root user
-RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser
-RUN chown -R appuser:appuser /app
+RUN useradd --create-home --uid 1000 --shell /usr/sbin/nologin appuser \
+    && chown -R appuser:appuser /app
 
 USER appuser
 
-# Some env stuff
+# Environment
 ENV UV_NO_SYNC=1
 ENV UV_OFFLINE=1
