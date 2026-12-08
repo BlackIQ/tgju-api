@@ -74,6 +74,9 @@ app.add_middleware(
 # Request Log Middleware
 app.add_middleware(RequestMiddleware)
 
+# Frontend is here!
+app.frontend("/", directory="frontend/dist")
+
 # Routers
 app.include_router(health.router, prefix="/api")
 app.include_router(price.router, prefix="/api")
