@@ -1,15 +1,12 @@
 COMPOSE_APP = docker compose -p tgju-api -f compose.app.yml
 COMPOSE_CELERY = docker compose -p tgju-celery -f compose.celery.yml
 
-.PHONY: pull up down build restart logs ps network
+.PHONY: deploy build up down logs ps
 
-network:
-	docker network inspect tgju-network >/dev/null 2>&1 || docker network create tgju-network
+build:
+	$(COMPOSE_APP) build
 
-pull:
-	git pull
-
-up: network
+up:
 	$(COMPOSE_APP) up -d
 	$(COMPOSE_CELERY) up -d
 
@@ -17,15 +14,11 @@ down:
 	$(COMPOSE_APP) down
 	$(COMPOSE_CELERY) down
 
-build:
-	$(COMPOSE_APP) build
-	$(COMPOSE_CELERY) build
-
-restart: down pull build up
+deploy:
+	sh deploy.sh
 
 logs:
 	$(COMPOSE_APP) logs -f
-	$(COMPOSE_CELERY) logs -f
 
 ps:
 	$(COMPOSE_APP) ps
