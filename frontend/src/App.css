@@ -613,6 +613,11 @@ a {
   background: #fffbeb;
 }
 
+.gold-icon svg {
+  width: 23px;
+  height: 23px;
+}
+
 .endpoint-info {
   min-width: 0;
 }
