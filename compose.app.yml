@@ -3,7 +3,7 @@ services:
     image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-api
     restart: unless-stopped
-    command: ["/app/entrypoint.sh"]
+    command: [ "/app/entrypoint.sh" ]
     networks:
       - tgju-network
     environment:
@@ -11,7 +11,7 @@ services:
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live"]
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live" ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -32,7 +32,7 @@ services:
       - "443:443"
       - "80:80"
     healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://127.0.0.1/"]
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/" ]
       interval: 30s
       timeout: 5s
       retries: 3
@@ -45,7 +45,7 @@ services:
     image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-migrate
     restart: no
-    command: ["/app/scripts/migration.sh"]
+    command: [ "/app/scripts/migration.sh" ]
     networks:
       - tgju-network
     environment:
