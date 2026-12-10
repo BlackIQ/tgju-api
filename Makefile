@@ -1,14 +1,19 @@
+
 COMPOSE_APP = docker compose -p tgju-api -f compose.app.yml
 COMPOSE_CELERY = docker compose -p tgju-celery -f compose.celery.yml
 
-.PHONY: update build restart ps logs
+.PHONY: update submodule-update deploy up down logs ps restart
 
 update:
-	git pull
-	git submodule update --remote
+	git pull --ff-only
+	git submodule sync --recursive
+	git submodule update --init --recursive
 
-build:
-	./build.sh
+submodule-update:
+	git submodule update --remote --merge frontend
+
+deploy:
+	./deploy.sh
 
 up:
 	$(COMPOSE_APP) up -d
@@ -25,4 +30,6 @@ ps:
 	$(COMPOSE_APP) ps
 	$(COMPOSE_CELERY) ps
 
-restart: update build down up
+restart:
+	$(COMPOSE_APP) restart
+	$(COMPOSE_CELERY) restart

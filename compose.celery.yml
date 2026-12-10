@@ -1,12 +1,9 @@
 services:
   worker:
-    image: tgju-api:latest
-    #    build:
-    #      context: .
-    #      dockerfile: Dockerfile
+    image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-worker
     restart: unless-stopped
-    command: [ "/app/scripts/worker.sh" ]
+    command: ["/app/scripts/worker.sh"]
     networks:
       - tgju-network
     environment:
@@ -14,27 +11,27 @@ services:
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
     healthcheck:
-      test: [ "CMD-SHELL", "/app/.venv/bin/celery -A core.celery:celery inspect ping --timeout 5 | grep -q pong" ]
+      test:
+        [
+          "CMD-SHELL",
+          "/app/.venv/bin/celery -A core.celery:celery inspect ping --timeout 5 | grep -q pong",
+        ]
       interval: 30s
       timeout: 10s
       retries: 3
       start_period: 20s
 
   beat:
-    image: tgju-api:latest
-    #    build:
-    #      context: .
-    #      dockerfile: Dockerfile
+    image: ghcr.io/BlackIQ/tgju-api:latest
     container_name: tgju-beat
     restart: unless-stopped
-    command: [ "/app/scripts/beat.sh" ]
+    command: ["/app/scripts/beat.sh"]
     networks:
       - tgju-network
     environment:
       POSTGRESQL_URL: ${POSTGRESQL_URL}
       REDIS_URL: ${REDIS_URL}
       RABBITMQ_URL: ${RABBITMQ_URL}
-
 
 networks:
   tgju-network:

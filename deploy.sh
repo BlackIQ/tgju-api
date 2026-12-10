@@ -5,10 +5,13 @@ set -e
 APP="docker compose -p tgju-api -f compose.app.yml"
 CELERY="docker compose -p tgju-celery -f compose.celery.yml"
 
-echo "Building application image..."
-docker build -t tgju-api:deploy .
+echo "Pulling application images..."
+$APP pull api migrate
 
-echo "Running migrations..."
+echo "Pulling Celery images..."
+$CELERY pull worker beat
+
+echo "Running database migrations..."
 $APP run --rm --no-deps migrate
 
 echo "Updating API..."
