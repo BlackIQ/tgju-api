@@ -1,9 +1,9 @@
 services:
   api:
-    image: tgju-api:deploy
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: tgju-api:latest
+    #    build:
+    #      context: .
+    #      dockerfile: Dockerfile
     container_name: tgju-api
     restart: unless-stopped
     command: [ "/app/entrypoint.sh" ]
@@ -45,10 +45,10 @@ services:
         condition: service_healthy
 
   migrate:
-    image: tgju-api:deploy
-    build:
-      context: .
-      dockerfile: Dockerfile
+    image: tgju-api:latest
+    #    build:
+    #      context: .
+    #      dockerfile: Dockerfile
     container_name: tgju-migrate
     restart: no
     command: [ "/app/scripts/migration.sh" ]
