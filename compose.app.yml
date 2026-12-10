@@ -1,6 +1,7 @@
 services:
   api:
-    image: ghcr.io/blackiq/tgju-api:latest
+    # image: ghcr.io/blackiq/tgju-api:latest
+    image: ghcr.io/blackiq/tgju-api:sha-a73497a
     container_name: tgju-api
     restart: unless-stopped
     command: [ "/app/entrypoint.sh" ]
@@ -42,7 +43,8 @@ services:
         condition: service_healthy
 
   migrate:
-    image: ghcr.io/blackiq/tgju-api:latest
+    # image: ghcr.io/blackiq/tgju-api:latest
+    image: ghcr.io/blackiq/tgju-api:sha-a73497a
     container_name: tgju-migrate
     restart: no
     command: [ "/app/scripts/migration.sh" ]
