@@ -1,7 +1,6 @@
 services:
   worker:
-    # image: ghcr.io/blackiq/tgju-api:latest
-    image: ghcr.io/blackiq/tgju-api:sha-a73497a
+    image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-worker
     restart: unless-stopped
     command: [ "/app/scripts/worker.sh" ]
@@ -23,8 +22,7 @@ services:
       start_period: 20s
 
   beat:
-    # image: ghcr.io/blackiq/tgju-api:latest
-    image: ghcr.io/blackiq/tgju-api:sha-a73497a
+    image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-beat
     restart: unless-stopped
     command: [ "/app/scripts/beat.sh" ]

@@ -1,7 +1,6 @@
 services:
   api:
-    # image: ghcr.io/blackiq/tgju-api:latest
-    image: ghcr.io/blackiq/tgju-api:sha-a73497a
+    image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-api
     restart: unless-stopped
     command: [ "/app/entrypoint.sh" ]
@@ -22,9 +21,7 @@ services:
         condition: service_completed_successfully
 
   webserver:
-    build:
-      context: nginx
-      dockerfile: Dockerfile
+    image: ghcr.io/blackiq/tgju-nginx:latest
     container_name: tgju-webserver
     restart: unless-stopped
     networks:
@@ -32,6 +29,8 @@ services:
     ports:
       - "443:443"
       - "80:80"
+    volumes:
+      - /path/to/ssl:/etc/nginx/ssl:ro
     healthcheck:
       test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/" ]
       interval: 30s
@@ -43,8 +42,7 @@ services:
         condition: service_healthy
 
   migrate:
-    # image: ghcr.io/blackiq/tgju-api:latest
-    image: ghcr.io/blackiq/tgju-api:sha-a73497a
+    image: ghcr.io/blackiq/tgju-api:latest
     container_name: tgju-migrate
     restart: no
     command: [ "/app/scripts/migration.sh" ]
