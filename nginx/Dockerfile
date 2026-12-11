@@ -20,9 +20,6 @@ COPY nginx.conf /etc/nginx/nginx.conf
 # Create SSL directory
 RUN mkdir -p /etc/nginx/ssl
 
-# Copy SSL files
-COPY ssl /etc/nginx/ssl
-
 # Expose the container ports
 EXPOSE 443
 EXPOSE 80
