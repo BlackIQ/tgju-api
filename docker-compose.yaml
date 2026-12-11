@@ -1,0 +1,92 @@
+services:
+  api:
+    image: ghcr.io/blackiq/tgju-api:sha-5e07226
+    container_name: tgju-api
+    restart: unless-stopped
+    command: [ "/app/entrypoint.sh" ]
+    networks:
+      - tgju-network
+    environment:
+      POSTGRESQL_URL: ${POSTGRESQL_URL}
+      REDIS_URL: ${REDIS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  webserver:
+    image: ghcr.io/blackiq/tgju-nginx:sha-5e07226
+    container_name: tgju-webserver
+    restart: unless-stopped
+    networks:
+      - tgju-network
+    ports:
+      - "443:443"
+      - "80:80"
+    volumes:
+      - ./ssl:/etc/nginx/ssl:ro
+    healthcheck:
+      test: [ "CMD", "curl", "-fsS", "http://127.0.0.1/" ]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 5s
+    depends_on:
+      api:
+        condition: service_healthy
+
+  worker:
+    image: ghcr.io/blackiq/tgju-api:sha-5e07226
+    container_name: tgju-worker
+    restart: unless-stopped
+    command: [ "/app/scripts/worker.sh" ]
+    networks:
+      - tgju-network
+    environment:
+      POSTGRESQL_URL: ${POSTGRESQL_URL}
+      REDIS_URL: ${REDIS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+    healthcheck:
+      test:
+        [
+          "CMD-SHELL",
+          "/app/.venv/bin/celery -A core.celery:celery inspect ping --timeout 5 | grep -q pong",
+        ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+  beat:
+    image: ghcr.io/blackiq/tgju-api:sha-5e07226
+    container_name: tgju-beat
+    restart: unless-stopped
+    command: [ "/app/scripts/beat.sh" ]
+    networks:
+      - tgju-network
+    environment:
+      POSTGRESQL_URL: ${POSTGRESQL_URL}
+      REDIS_URL: ${REDIS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+
+  migrate:
+    image: ghcr.io/blackiq/tgju-api:sha-5e07226
+    container_name: tgju-migrate
+    restart: no
+    command: [ "/app/scripts/migration.sh" ]
+    networks:
+      - tgju-network
+    environment:
+      POSTGRESQL_URL: ${POSTGRESQL_URL}
+      REDIS_URL: ${REDIS_URL}
+      RABBITMQ_URL: ${RABBITMQ_URL}
+
+networks:
+  tgju-network:
+    external: true
