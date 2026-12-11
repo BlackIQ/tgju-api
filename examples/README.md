@@ -44,7 +44,6 @@ All settings live in `.env`.
 
 | Variable         | Required | Description                                                         |
 |------------------|----------|---------------------------------------------------------------------|
-| `TGJU_TAG`       | No       | Image tag to run. Defaults to `latest`                              |
 | `POSTGRESQL_URL` | Yes      | Async PostgreSQL URL, `postgresql+asyncpg://user:pass@host:port/db` |
 | `REDIS_URL`      | Yes      | Redis URL, used for price caching and as the Celery backend         |
 | `RABBITMQ_URL`   | Yes      | RabbitMQ URL, used as the Celery broker                             |
@@ -57,11 +56,8 @@ The three URLs are required. `docker compose` stops with a clear error if any of
 
 ### Pinning a version
 
-`latest` always follows the newest published image. For reproducible deployments, pin a specific tag:
-
-```env
-TGJU_TAG="sha-5e07226"
-```
+`latest` always follows the newest published image. For reproducible deployments, pin a specific tag in
+`docker-compose.yml`.
 
 ## Commands
 
@@ -82,7 +78,7 @@ Run `make` or `make help` to list them.
 
 ## Updating
 
-1. If you pin a tag, change `TGJU_TAG` in `.env` to the new one. With `latest` you can skip this.
+1. If you pin a tag, change `TGJU_TAG` in `docker-compose.yaml` to the new one. With `latest` you can skip this.
 2. Run:
 
 ```shell

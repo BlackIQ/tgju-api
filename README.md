@@ -161,7 +161,7 @@ make deploy      # pulls images, runs migrations and starts everything
 
 You need your own PostgreSQL, Redis and RabbitMQ, and TLS certificates in `examples/ssl`.
 
-To update, change `TGJU_TAG` in `.env` (if you pin a version) and run `make update`.
+To update, change `TGJU_TAG` in `docker-compose.yaml` (if you pin a version) and run `make update`.
 
 See the [deployment guide](./examples/README.md) for all the commands, configuration options and troubleshooting.
 
