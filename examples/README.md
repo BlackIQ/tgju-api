@@ -78,7 +78,7 @@ Run `make` or `make help` to list them.
 
 ## Updating
 
-1. If you pin a tag, change `TGJU_TAG` in `docker-compose.yaml` to the new one. With `latest` you can skip this.
+1. If you pin a tag, change `TGJU_TAG` in `docker-compose.yml` to the new one. With `latest` you can skip this.
 2. Run:
 
 ```shell
