@@ -15,9 +15,9 @@ services:
     restart: "no"
     command: [ "/app/scripts/migration.sh" ]
 
-  api:
+  app:
     <<: *app
-    container_name: tgju-api
+    container_name: tgju-app
     command: [ "/app/entrypoint.sh" ]
     healthcheck:
       test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live" ]
@@ -69,7 +69,7 @@ services:
       retries: 3
       start_period: 5s
     depends_on:
-      api:
+      app:
         condition: service_healthy
 
 networks:
