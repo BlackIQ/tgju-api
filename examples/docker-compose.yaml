@@ -1,15 +1,24 @@
+x-app: &app
+  image: ghcr.io/blackiq/tgju-api:${TGJU_TAG:-latest}
+  restart: unless-stopped
+  networks:
+    - tgju-network
+  environment:
+    POSTGRESQL_URL: ${POSTGRESQL_URL:?set POSTGRESQL_URL in .env}
+    REDIS_URL: ${REDIS_URL:?set REDIS_URL in .env}
+    RABBITMQ_URL: ${RABBITMQ_URL:?set RABBITMQ_URL in .env}
+
 services:
+  migrate:
+    <<: *app
+    container_name: tgju-migrate
+    restart: "no"
+    command: [ "/app/scripts/migration.sh" ]
+
   api:
-    image: ghcr.io/blackiq/tgju-api:sha-5e07226
+    <<: *app
     container_name: tgju-api
-    restart: unless-stopped
     command: [ "/app/entrypoint.sh" ]
-    networks:
-      - tgju-network
-    environment:
-      POSTGRESQL_URL: ${POSTGRESQL_URL}
-      REDIS_URL: ${REDIS_URL}
-      RABBITMQ_URL: ${RABBITMQ_URL}
     healthcheck:
       test: [ "CMD", "curl", "-fsS", "http://127.0.0.1:8000/api/health/live" ]
       interval: 30s
@@ -20,15 +29,37 @@ services:
       migrate:
         condition: service_completed_successfully
 
+  worker:
+    <<: *app
+    container_name: tgju-worker
+    command: [ "/app/scripts/worker.sh" ]
+    healthcheck:
+      test: [ "CMD-SHELL", "/app/.venv/bin/celery -A core.celery:celery inspect ping --timeout 5 | grep -q pong" ]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
+  beat:
+    <<: *app
+    container_name: tgju-beat
+    command: [ "/app/scripts/beat.sh" ]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+
   webserver:
-    image: ghcr.io/blackiq/tgju-nginx:sha-5e07226
+    image: ghcr.io/blackiq/tgju-nginx:${TGJU_TAG:-latest}
     container_name: tgju-webserver
     restart: unless-stopped
     networks:
       - tgju-network
     ports:
-      - "443:443"
       - "80:80"
+      - "443:443"
     volumes:
       - ./ssl:/etc/nginx/ssl:ro
     healthcheck:
@@ -40,52 +71,6 @@ services:
     depends_on:
       api:
         condition: service_healthy
-
-  worker:
-    image: ghcr.io/blackiq/tgju-api:sha-5e07226
-    container_name: tgju-worker
-    restart: unless-stopped
-    command: [ "/app/scripts/worker.sh" ]
-    networks:
-      - tgju-network
-    environment:
-      POSTGRESQL_URL: ${POSTGRESQL_URL}
-      REDIS_URL: ${REDIS_URL}
-      RABBITMQ_URL: ${RABBITMQ_URL}
-    healthcheck:
-      test:
-        [
-          "CMD-SHELL",
-          "/app/.venv/bin/celery -A core.celery:celery inspect ping --timeout 5 | grep -q pong",
-        ]
-      interval: 30s
-      timeout: 10s
-      retries: 3
-      start_period: 20s
-
-  beat:
-    image: ghcr.io/blackiq/tgju-api:sha-5e07226
-    container_name: tgju-beat
-    restart: unless-stopped
-    command: [ "/app/scripts/beat.sh" ]
-    networks:
-      - tgju-network
-    environment:
-      POSTGRESQL_URL: ${POSTGRESQL_URL}
-      REDIS_URL: ${REDIS_URL}
-      RABBITMQ_URL: ${RABBITMQ_URL}
-
-  migrate:
-    image: ghcr.io/blackiq/tgju-api:sha-5e07226
-    container_name: tgju-migrate
-    restart: no
-    command: [ "/app/scripts/migration.sh" ]
-    networks:
-      - tgju-network
-    environment:
-      POSTGRESQL_URL: ${POSTGRESQL_URL}
-      REDIS_URL: ${REDIS_URL}
-      RABBITMQ_URL: ${RABBITMQ_URL}
 
 networks:
   tgju-network:
