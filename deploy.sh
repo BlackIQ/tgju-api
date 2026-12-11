@@ -2,25 +2,21 @@
 
 set -e
 
-APP="docker compose -p tgju-api -f compose.app.yml"
-CELERY="docker compose -p tgju-celery -f compose.celery.yml"
+COMPOSE_APP="docker compose -p tgju-api"
 
 echo "Pulling application images..."
-$APP pull
-
-echo "Pulling Celery images..."
-$CELERY pull
+COMPOSE_APP pull
 
 echo "Running database migrations..."
-$APP run --rm --no-deps migrate
+COMPOSE_APP run --rm --no-deps migrate
 
 echo "Updating API..."
-$APP up -d --no-deps --force-recreate api
+COMPOSE_APP up -d --no-deps --force-recreate api
 
 echo "Updating Nginx..."
-$APP up -d --no-deps --force-recreate webserver
+COMPOSE_APP up -d --no-deps --force-recreate webserver
 
 echo "Updating Celery..."
-$CELERY up -d --no-deps --force-recreate worker beat
+COMPOSE_APP up -d --no-deps --force-recreate worker beat
 
 echo "Deployment complete."
