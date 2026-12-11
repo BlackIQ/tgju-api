@@ -134,11 +134,7 @@ Currently this app only supports **Currency** and **Gold**. So, checkout example
 
 ## Environment
 
-Copy the example and fill in the values. The three URLs are **required** — the app refuses to start without them.
-
-```shell
-cp .env.example .env
-```
+The three URLs are **required**. The app refuses to start without them.
 
 | Variable         | Required | Description                                          |
 |------------------|----------|------------------------------------------------------|
@@ -148,25 +144,26 @@ cp .env.example .env
 
 ## How to run
 
-Here is how to run the app. Remember to create network:
+The images are published to the GitHub Container Registry, so you don't need to build anything:
+
+- `ghcr.io/blackiq/tgju-api`
+- `ghcr.io/blackiq/tgju-nginx`
+
+Everything you need to deploy is in the [`examples`](./examples) folder: a `docker-compose.yml` (API, Celery worker,
+Celery beat, migrations and Nginx), a `.env.example` and a `Makefile`. Copy that folder to your server and run:
 
 ```shell
-docker network create tgju-network
+cd examples
+make init        # creates .env and the tgju-network docker network
+nano .env        # fill in the values
+make deploy      # pulls images, runs migrations and starts everything
 ```
 
-Or simply run `make up`. It creates the network and sets the project names for you, identical to the commands above.
+You need your own PostgreSQL, Redis and RabbitMQ, and TLS certificates in `examples/ssl`.
 
-### Celery
+To update, change `TGJU_TAG` in `.env` (if you pin a version) and run `make update`.
 
-```shell
-docker compose -p tgju-celery -f compose.celery.yml up -d
-```
-
-### Application + WebServer
-
-```shell
-docker compose -p tgju-api -f compose.app.yml up -d
-```
+See the [deployment guide](./examples/README.md) for all the commands, configuration options and troubleshooting.
 
 ## Local development
 
@@ -176,13 +173,13 @@ I consume that you cloned the repository. Sync dependencies:
 uv sync
 ```
 
-Then change variables:
+Then copy the example environment file and change the variables:
 
 ```shell
 cp .env.example .env
 ```
 
-## Application
+### Application
 
 Only the API:
 
@@ -190,7 +187,7 @@ Only the API:
 uv run fastapi run
 ```
 
-## Celery
+### Celery
 
 For Celery, you need to open 2 sessions like TMUX and run worker + beat.
 
