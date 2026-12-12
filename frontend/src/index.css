@@ -14,4 +14,6 @@ body {
   direction: rtl;
   font-family: "Vazirmatn", sans-serif;
   overflow-x: hidden;
+  background: #000;
+  color: #fff;
 }
