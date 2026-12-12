@@ -217,42 +217,6 @@ function getStatusClass(status?: string | null) {
 }
 
 function App() {
-  const [repoStats, setRepoStats] = useState<{
-    stars: number | null;
-    version: string | null;
-    language: string | null;
-    license: string | null;
-  }>({ stars: null, version: null, language: null, license: null });
-
-  useEffect(() => {
-    const loadStats = async () => {
-      const [repoRes, releaseRes] = await Promise.allSettled([
-        fetch("https://api.github.com/repos/BlackIQ/tgju-api").then((r) =>
-          r.json(),
-        ),
-        fetch(
-          "https://api.github.com/repos/BlackIQ/tgju-api/releases/latest",
-        ).then((r) => r.json()),
-      ]);
-
-      const repo = repoRes.status === "fulfilled" ? repoRes.value : null;
-      const release =
-        releaseRes.status === "fulfilled" ? releaseRes.value : null;
-
-      setRepoStats({
-        stars:
-          typeof repo?.stargazers_count === "number"
-            ? repo.stargazers_count
-            : null,
-        version: release?.tag_name ?? null,
-        language: repo?.language ?? null,
-        license: repo?.license?.spdx_id ?? null,
-      });
-    };
-
-    void loadStats();
-  }, []);
-
   const [prices, setPrices] = useState<LivePrices>({
     dollar: null,
     euro: null,
