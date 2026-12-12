@@ -172,6 +172,20 @@ function Icon({
           <path d="M9.5 14h5" />
         </svg>
       );
+    case "star":
+      return (
+        <svg {...common}>
+          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+        </svg>
+      );
+
+    case "tag":
+      return (
+        <svg {...common}>
+          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
+          <circle cx="7" cy="7" r="1" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -203,6 +217,42 @@ function getStatusClass(status?: string | null) {
 }
 
 function App() {
+  const [repoStats, setRepoStats] = useState<{
+    stars: number | null;
+    version: string | null;
+    language: string | null;
+    license: string | null;
+  }>({ stars: null, version: null, language: null, license: null });
+
+  useEffect(() => {
+    const loadStats = async () => {
+      const [repoRes, releaseRes] = await Promise.allSettled([
+        fetch("https://api.github.com/repos/BlackIQ/tgju-api").then((r) =>
+          r.json(),
+        ),
+        fetch(
+          "https://api.github.com/repos/BlackIQ/tgju-api/releases/latest",
+        ).then((r) => r.json()),
+      ]);
+
+      const repo = repoRes.status === "fulfilled" ? repoRes.value : null;
+      const release =
+        releaseRes.status === "fulfilled" ? releaseRes.value : null;
+
+      setRepoStats({
+        stars:
+          typeof repo?.stargazers_count === "number"
+            ? repo.stargazers_count
+            : null,
+        version: release?.tag_name ?? null,
+        language: repo?.language ?? null,
+        license: repo?.license?.spdx_id ?? null,
+      });
+    };
+
+    void loadStats();
+  }, []);
+
   const [prices, setPrices] = useState<LivePrices>({
     dollar: null,
     euro: null,
@@ -303,16 +353,9 @@ function App() {
       {/* Header */}
       <header className="sticky top-0 z-50 h-[76px] bg-white/95 backdrop-blur border-b border-slate-200">
         <div className="mx-auto max-w-7xl h-full px-6 flex items-center justify-between gap-8">
-          <a
-            href="/"
-            className="flex items-center gap-2.5 shrink-0"
-            aria-label="TGJU Scrapper صفحه اصلی"
-          >
-            <span className="w-10 h-10 grid place-items-center text-white bg-blue-600 rounded-xl">
-              <Icon name="activity" size={23} />
-            </span>
+          <a href="/" className="shrink-0" aria-label="TGJU Scrapper صفحه اصلی">
             <span
-              className="text-[19px] font-extrabold tracking-tight text-slate-900"
+              className="text-xl font-extrabold tracking-tight text-slate-900"
               dir="ltr"
             >
               TGJU <span className="text-blue-600">Scrapper</span>
@@ -754,28 +797,30 @@ function App() {
 
         {/* About */}
         <section id="about" className="py-24 bg-white">
-          <div className="mx-auto max-w-3xl px-6 text-center">
-            <span className="text-[11px] font-extrabold tracking-widest text-blue-600">
-              درباره پروژه
-            </span>
-            <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
-              درباره TGJU Scrapper
-            </h2>
-            <p className="mt-5 text-sm leading-8 text-slate-500">
-              TGJU Scrapper یک وب‌سرویس برای دریافت و ارائه اطلاعات قیمت ارز،
-              طلا و سایر داده‌های بازار در قالب JSON است. این پروژه با FastAPI
-              توسعه داده شده و دسترسی ساده به اطلاعات بازار را برای
-              توسعه‌دهندگان فراهم می‌کند.
-            </p>
-            <a
-              href="https://github.com/BlackIQ/tgju-api"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors"
-            >
-              مشاهده سورس پروژه در GitHub
-              <Icon name="external" size={15} />
-            </a>
+          <div className="mx-auto max-w-5xl px-6 grid lg:grid-cols-[1.3fr_1fr] gap-14 items-center">
+            <div>
+              <span className="text-[11px] font-extrabold tracking-widest text-blue-600">
+                درباره پروژه
+              </span>
+              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+                درباره TGJU Scrapper
+              </h2>
+              <p className="mt-5 text-sm leading-8 text-slate-500">
+                TGJU Scrapper یک وب‌سرویس برای دریافت و ارائه اطلاعات قیمت ارز،
+                طلا و سایر داده‌های بازار در قالب JSON است. این پروژه با FastAPI
+                توسعه داده شده و دسترسی ساده به اطلاعات بازار را برای
+                توسعه‌دهندگان فراهم می‌کند.
+              </p>
+              <a
+                href="https://github.com/BlackIQ/tgju-api"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors"
+              >
+                مشاهده سورس پروژه در GitHub
+                <Icon name="external" size={15} />
+              </a>
+            </div>
           </div>
         </section>
       </main>
@@ -784,10 +829,7 @@ function App() {
       <footer className="border-t border-slate-200 bg-slate-50 pt-8 pb-5">
         <div className="mx-auto max-w-7xl px-6">
           <div className="flex flex-wrap items-center justify-between gap-5 pb-6">
-            <a href="/" className="flex items-center gap-2">
-              <span className="w-9 h-9 grid place-items-center text-white bg-blue-600 rounded-lg">
-                <Icon name="activity" size={21} />
-              </span>
+            <a href="/" aria-label="TGJU Scrapper">
               <span
                 className="text-[17px] font-extrabold text-slate-900"
                 dir="ltr"
