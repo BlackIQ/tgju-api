@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 
-const API_URL = "https://tgju.amirhossein.info";
+import profileImg from "./assets/profile.png";
+
+const API_URL = "";
 
 const DOCS = {
   swagger: `${API_URL}/docs`,
@@ -81,7 +83,7 @@ function Icon({
     viewBox: "0 0 24 24",
     fill: "none",
     stroke: "currentColor",
-    strokeWidth: 1.8,
+    strokeWidth: 1.6,
     strokeLinecap: "round" as const,
     strokeLinejoin: "round" as const,
     "aria-hidden": true as const,
@@ -172,20 +174,6 @@ function Icon({
           <path d="M9.5 14h5" />
         </svg>
       );
-    case "star":
-      return (
-        <svg {...common}>
-          <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-        </svg>
-      );
-
-    case "tag":
-      return (
-        <svg {...common}>
-          <path d="M20.59 13.41 13.42 20.58a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82Z" />
-          <circle cx="7" cy="7" r="1" />
-        </svg>
-      );
     default:
       return null;
   }
@@ -211,9 +199,9 @@ function getStatusLabel(status?: string | null) {
 }
 
 function getStatusClass(status?: string | null) {
-  if (status === "low") return "text-red-600";
-  if (status === "high") return "text-green-600";
-  return "text-slate-500";
+  if (status === "low") return "text-rose-400";
+  if (status === "high") return "text-emerald-400";
+  return "text-neutral-500";
 }
 
 function App() {
@@ -291,56 +279,57 @@ function App() {
       desc: "بررسی وضعیت فعال بودن API",
       endpoint: "/api/health/live",
       docs: DOCS.health,
-      icon: <Icon name="activity" size={22} />,
-      iconClass: "bg-blue-50 text-blue-600",
+      icon: <Icon name="activity" size={18} />,
     },
     {
       title: "قیمت ارزها",
       desc: "دریافت قیمت دلار، یورو و سایر ارزها",
       endpoint: "/api/price/currency",
       docs: DOCS.currency,
-      icon: <span dir="ltr">$</span>,
-      iconClass: "bg-green-50 text-green-600",
+      icon: (
+        <span dir="ltr" className="font-mono">
+          $
+        </span>
+      ),
     },
     {
       title: "قیمت طلا",
       desc: "دریافت قیمت طلا و دسته‌بندی‌های مرتبط",
       endpoint: "/api/price/gold",
       docs: DOCS.gold,
-      icon: <Icon name="gold" size={23} />,
-      iconClass: "bg-amber-50 text-amber-600",
+      icon: <Icon name="gold" size={18} />,
     },
   ];
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 antialiased">
+    <div className="min-h-screen bg-black text-white antialiased">
       {/* Header */}
-      <header className="sticky top-0 z-50 h-[76px] bg-white/95 backdrop-blur border-b border-slate-200">
-        <div className="mx-auto max-w-7xl h-full px-6 flex items-center justify-between gap-8">
-          <a href="/" className="shrink-0" aria-label="TGJU Scrapper صفحه اصلی">
-            <span
-              className="text-xl font-extrabold tracking-tight text-slate-900"
-              dir="ltr"
-            >
-              TGJU <span className="text-blue-600">Scrapper</span>
+      <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-black/70 backdrop-blur-xl">
+        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-6">
+          <a href="/" dir="ltr" aria-label="TGJU Scrapper صفحه اصلی">
+            <span className="text-[15px] font-bold tracking-tight">
+              TGJU<span className="text-neutral-500"> Scrapper</span>
             </span>
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-[13px] font-medium text-slate-500">
+          <nav className="hidden items-center gap-8 text-[13px] md:flex">
             <a
               href="#features"
-              className="hover:text-blue-600 transition-colors"
+              className="text-neutral-400 transition-colors hover:text-white"
             >
               ویژگی‌ها
             </a>
             <a
               href="#endpoints"
-              className="hover:text-blue-600 transition-colors"
+              className="text-neutral-400 transition-colors hover:text-white"
             >
               سرویس‌ها
             </a>
-            <a href="#about" className="hover:text-blue-600 transition-colors">
-              درباره پروژه
+            <a
+              href="#about"
+              className="text-neutral-400 transition-colors hover:text-white"
+            >
+              درباره
             </a>
           </nav>
 
@@ -348,260 +337,244 @@ function App() {
             href={DOCS.swagger}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 text-[13px] font-bold text-blue-600 hover:text-blue-700 transition-colors"
+            className="inline-flex items-center gap-1.5 text-[12px] font-medium text-white transition-colors hover:text-neutral-300"
           >
-            مستندات API
-            <Icon name="external" size={15} />
+            مستندات
+            <Icon name="external" size={13} />
           </a>
         </div>
       </header>
 
       <main>
         {/* Hero */}
-        <section className="relative py-24 bg-gradient-to-b from-blue-50/40 to-white">
-          <div className="mx-auto max-w-7xl px-6 grid lg:grid-cols-2 items-center gap-16">
+        <section className="relative isolate overflow-hidden py-28 lg:py-32">
+          <div className="pointer-events-none absolute inset-0 -z-10">
+            <div
+              className="absolute inset-0 opacity-[0.05]"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, #fff 1px, transparent 1px), linear-gradient(to bottom, #fff 1px, transparent 1px)",
+                backgroundSize: "72px 72px",
+                maskImage:
+                  "radial-gradient(ellipse 70% 65% at 50% 0%, #000 20%, transparent 80%)",
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 70% 65% at 50% 0%, #000 20%, transparent 80%)",
+              }}
+            />
+            <div className="absolute left-1/2 top-0 h-[600px] w-[900px] -translate-x-1/2 rounded-full bg-white/[0.015] blur-3xl" />
+          </div>
+
+          <div className="relative mx-auto grid max-w-7xl items-center gap-16 px-6 lg:grid-cols-2">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-blue-200 bg-blue-50 text-xs font-semibold text-blue-700">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-500" />
-                وب‌سرویس قیمت ارز و طلا
+              <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.02] px-3 py-1.5">
+                <span className="relative flex h-1.5 w-1.5">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                </span>
+                <span className="text-[10px] font-medium text-neutral-400">
+                  اطلاعات زنده بازار ایران
+                </span>
               </div>
 
-              <h1 className="mt-7 text-4xl md:text-5xl font-extrabold leading-[1.55] tracking-tight text-slate-900">
+              <h1 className="mt-8 text-5xl font-bold leading-[1.15] tracking-tight md:text-6xl lg:text-[64px]">
                 قیمت‌های بازار،
                 <br />
-                <span className="text-blue-600">در دسترس برنامه‌های شما.</span>
+                <span className="text-neutral-600">
+                  در دسترس برنامه‌های شما.
+                </span>
               </h1>
 
-              <p className="mt-5 max-w-lg text-[15px] leading-9 text-slate-500">
+              <p className="mt-8 max-w-lg text-base leading-loose text-neutral-400">
                 با یک API ساده و خروجی JSON، اطلاعات قیمت ارز و طلا را دریافت
                 کنید و در اپلیکیشن‌ها، وب‌سایت‌ها و ربات‌های خود به کار ببرید.
               </p>
 
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="mt-10 flex flex-wrap gap-3">
                 <a
                   href={DOCS.swagger}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-blue-600 text-white text-[13px] font-bold hover:bg-blue-700 transition-all hover:-translate-y-0.5"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-white px-6 text-[13px] font-semibold text-black transition-colors hover:bg-neutral-200"
                 >
                   مشاهده مستندات
-                  <Icon name="arrow" size={17} />
                 </a>
                 <a
                   href="https://github.com/BlackIQ/tgju-api"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 h-12 px-5 rounded-lg bg-white border border-slate-200 text-slate-700 text-[13px] font-bold hover:bg-slate-50 transition-all hover:-translate-y-0.5"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-full border border-white/15 px-6 text-[13px] font-medium text-white transition-colors hover:border-white/30 hover:bg-white/5"
                 >
-                  <Icon name="github" size={18} />
-                  مشاهده در GitHub
+                  <Icon name="github" size={16} />
+                  گیت‌هاب
                 </a>
-              </div>
-
-              <div className="mt-8 flex flex-wrap gap-5 text-[11px] text-slate-500">
-                {["REST API", "خروجی JSON", "مستندات OpenAPI"].map((t) => (
-                  <span key={t} className="inline-flex items-center gap-1.5">
-                    <Icon name="check" size={15} className="text-green-600" />
-                    {t}
-                  </span>
-                ))}
               </div>
             </div>
 
             {/* Live panel */}
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5">
-              <div className="flex items-center justify-between gap-3 pb-5 border-b border-slate-100">
-                <div>
-                  <span
-                    className="block text-[10px] font-bold tracking-widest text-slate-400 text-right"
-                    dir="ltr"
-                  >
-                    LIVE DATA
-                  </span>
-                  <h2 className="mt-1 text-[17px] font-bold text-slate-900">
-                    قیمت‌های بازار
-                  </h2>
-                </div>
+            <div className="relative">
+              <div className="pointer-events-none absolute -inset-4 rounded-[2rem] bg-white/[0.02] blur-2xl" />
+              <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-neutral-950/80 backdrop-blur-sm">
+                <div className="flex items-center justify-between border-b border-white/[0.06] p-5">
+                  <div>
+                    <h2 className="mt-1.5 text-sm font-semibold">
+                      قیمت‌های بازار
+                    </h2>
+                  </div>
 
-                <div
-                  className={`inline-flex items-center gap-2 px-2.5 py-1.5 rounded-full text-[10px] font-semibold whitespace-nowrap ${
-                    apiAvailable === false
-                      ? "bg-red-50 text-red-700"
-                      : "bg-green-50 text-green-700"
-                  }`}
-                >
-                  <span
-                    className={`w-1.5 h-1.5 rounded-full ${
-                      apiAvailable === false ? "bg-red-500" : "bg-green-500"
-                    }`}
-                  />
-                  {loading
-                    ? "در حال دریافت"
-                    : apiAvailable
-                      ? "متصل"
-                      : "عدم دسترسی"}
-                </div>
-              </div>
-
-              <div>
-                {liveItems.map(({ label, symbol, item, icon }) => (
                   <div
-                    key={symbol}
-                    className="min-h-[82px] flex items-center justify-between gap-3 border-b border-slate-100 last:border-0"
+                    className={`inline-flex items-center gap-2 rounded-full border px-2.5 py-1 text-[10px] font-medium ${
+                      apiAvailable === false
+                        ? "border-rose-500/30 bg-rose-500/10 text-rose-400"
+                        : "border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                    }`}
                   >
-                    <div className="flex items-center gap-3">
-                      <div
-                        className="w-10 h-10 grid place-items-center rounded-xl bg-blue-50 text-blue-600 font-extrabold text-[15px]"
-                        dir="ltr"
-                      >
-                        {icon === "gold" ? (
-                          <Icon name="gold" size={21} />
-                        ) : (
-                          icon
-                        )}
-                      </div>
-                      <div>
-                        <strong className="block text-[13px] font-bold text-slate-700">
-                          {label}
-                        </strong>
-                        <span
-                          className="block mt-0.5 text-[10px] text-slate-400 text-right"
+                    <span
+                      className={`h-1.5 w-1.5 rounded-full ${
+                        apiAvailable === false
+                          ? "bg-rose-400"
+                          : "bg-emerald-400"
+                      } ${loading ? "animate-pulse" : ""}`}
+                    />
+                    {loading ? "…" : apiAvailable ? "Live" : "Offline"}
+                  </div>
+                </div>
+
+                <div className="p-2">
+                  {liveItems.map(({ label, symbol, item, icon }) => (
+                    <div
+                      key={symbol}
+                      className="flex items-center justify-between gap-3 border-b border-white/[0.04] px-3 py-4 last:border-0"
+                    >
+                      <div className="flex items-center gap-3">
+                        <div
+                          className="grid h-9 w-9 place-items-center rounded-lg border border-white/[0.06] bg-white/[0.03] font-mono text-sm font-medium text-neutral-200"
                           dir="ltr"
                         >
-                          {symbol}
-                        </span>
-                      </div>
-                    </div>
-
-                    <div className="flex flex-col items-end gap-1 min-w-[100px]">
-                      {loading && !item ? (
-                        <span className="w-24 h-4 rounded bg-slate-100 animate-pulse" />
-                      ) : (
-                        <>
-                          <strong
-                            className="text-base font-extrabold text-slate-900 tabular-nums"
+                          {icon === "gold" ? (
+                            <Icon name="gold" size={17} />
+                          ) : (
+                            icon
+                          )}
+                        </div>
+                        <div>
+                          <div className="text-[13px] font-medium">{label}</div>
+                          <div
+                            className="font-mono text-[10px] text-neutral-500"
                             dir="ltr"
                           >
-                            {item ? formatPrice(item.price) : "—"}
-                          </strong>
-                          {item?.status && (
-                            <span
-                              className={`text-[10px] ${getStatusClass(
-                                item.status,
-                              )}`}
+                            {symbol}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col items-end gap-0.5">
+                        {loading && !item ? (
+                          <span className="h-4 w-24 animate-pulse rounded bg-white/5" />
+                        ) : (
+                          <>
+                            <div
+                              className="font-mono text-base font-semibold tabular-nums"
+                              dir="ltr"
                             >
-                              {getStatusLabel(item.status)}
-                            </span>
-                          )}
-                        </>
-                      )}
+                              {item ? formatPrice(item.price) : "—"}
+                            </div>
+                            {item?.status && (
+                              <div
+                                className={`text-[10px] font-medium ${getStatusClass(item.status)}`}
+                              >
+                                {getStatusLabel(item.status)}
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
                     </div>
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex justify-between gap-2 pt-4 border-t border-slate-100 text-[10px] text-slate-400">
-                <span>
-                  {lastUpdated
-                    ? `آخرین دریافت: ${lastUpdated.toLocaleTimeString("fa-IR")}`
-                    : "در انتظار دریافت اطلاعات"}
-                </span>
-                <span className="text-slate-600">قیمت‌ها به ریال</span>
-              </div>
-
-              {apiAvailable === false && (
-                <div className="mt-3 flex items-center gap-2 p-2.5 rounded-lg bg-red-50 text-red-700 text-[11px]">
-                  <Icon name="alert" size={16} />
-                  دریافت اطلاعات از API با مشکل مواجه شد.
+                  ))}
                 </div>
-              )}
 
-              <div className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400">
-                <Icon name="refresh" size={14} />
-                به‌روزرسانی خودکار هر ۶۰ ثانیه
+                <div className="flex items-center justify-between border-t border-white/[0.06] px-5 py-3 text-[10px] text-neutral-500">
+                  <span>
+                    {lastUpdated
+                      ? lastUpdated.toLocaleTimeString("fa-IR")
+                      : "در انتظار…"}
+                  </span>
+                  <span className="font-mono uppercase tracking-wider">
+                    IRR
+                  </span>
+                </div>
+
+                {apiAvailable === false && (
+                  <div className="mx-3 mb-3 flex items-center gap-2 rounded-md border border-rose-500/20 bg-rose-500/10 p-2.5 text-[11px] text-rose-400">
+                    <Icon name="alert" size={14} />
+                    دریافت اطلاعات با مشکل مواجه شد
+                  </div>
+                )}
               </div>
             </div>
           </div>
         </section>
 
         {/* JSON Example */}
-        <section className="py-20 bg-slate-50 border-y border-slate-100">
+        <section className="border-t border-white/[0.06] py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-[11px] font-extrabold tracking-widest text-blue-600">
-                نمونه خروجی
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+            <div className="mb-16 max-w-2xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
                 خروجی JSON ساده و خوانا
               </h2>
-              <p className="mt-3 text-sm text-slate-500 leading-8">
+              <p className="mt-4 text-sm leading-8 text-neutral-400">
                 ساختار پاسخ‌ها کاملاً واضح و قابل استفاده در هر زبان
                 برنامه‌نویسی است.
               </p>
             </div>
 
-            <div className="grid lg:grid-cols-5 gap-10 items-center">
-              <div className="lg:col-span-2 space-y-6">
-                <div className="flex gap-4">
-                  <div className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-blue-50 text-blue-600">
-                    <Icon name="code" size={22} />
+            <div className="grid items-start gap-12 lg:grid-cols-5">
+              <div className="space-y-7 lg:col-span-2">
+                {[
+                  {
+                    icon: "code",
+                    title: "ساختار استاندارد",
+                    desc: "هر آیتم شامل عنوان، قیمت، کلید یکتا، وضعیت و بازه قیمتی است.",
+                  },
+                  {
+                    icon: "check",
+                    title: "آماده استفاده",
+                    desc: "می‌توانید مستقیماً خروجی را در برنامه خود deserialize کنید.",
+                  },
+                  {
+                    icon: "database",
+                    title: "کلیدهای پایدار",
+                    desc: "هر ارز یا کالا دارای یک key یکتا و ثابت است.",
+                  },
+                ].map((f) => (
+                  <div key={f.title} className="flex gap-4">
+                    <div className="grid h-9 w-9 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.02] text-neutral-300">
+                      <Icon name={f.icon} size={16} />
+                    </div>
+                    <div>
+                      <h3 className="text-sm font-semibold">{f.title}</h3>
+                      <p className="mt-1.5 text-[12px] leading-7 text-neutral-500">
+                        {f.desc}
+                      </p>
+                    </div>
                   </div>
-                  <div>
-                    <h3 className="text-[15px] font-bold text-slate-900">
-                      ساختار استاندارد
-                    </h3>
-                    <p className="mt-1.5 text-[12px] leading-7 text-slate-500">
-                      هر آیتم شامل عنوان، قیمت، کلید یکتا، وضعیت و بازه قیمتی
-                      است.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-green-50 text-green-600">
-                    <Icon name="check" size={22} />
-                  </div>
-                  <div>
-                    <h3 className="text-[15px] font-bold text-slate-900">
-                      آماده استفاده
-                    </h3>
-                    <p className="mt-1.5 text-[12px] leading-7 text-slate-500">
-                      می‌توانید مستقیماً خروجی را در برنامه خود deserialize
-                      کنید.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-4">
-                  <div className="w-11 h-11 shrink-0 grid place-items-center rounded-xl bg-amber-50 text-amber-600">
-                    <Icon name="database" size={22} />
-                  </div>
-                  <div>
-                    <h3 className="text-[15px] font-bold text-slate-900">
-                      کلیدهای پایدار
-                    </h3>
-                    <p className="mt-1.5 text-[12px] leading-7 text-slate-500">
-                      هر ارز یا کالا دارای یک key یکتا و ثابت است.
-                    </p>
-                  </div>
-                </div>
+                ))}
               </div>
 
               <div className="lg:col-span-3">
-                <div className="rounded-2xl overflow-hidden border border-slate-800 bg-slate-900 shadow-2xl shadow-slate-900/20">
+                <div className="overflow-hidden rounded-xl border border-white/10 bg-neutral-950">
                   <div
-                    className="flex items-center gap-2 px-4 py-3 border-b border-slate-800 bg-slate-950"
+                    className="flex items-center gap-2 border-b border-white/[0.08] bg-white/[0.02] px-4 py-3"
                     dir="ltr"
                   >
-                    <span className="w-3 h-3 rounded-full bg-red-500" />
-                    <span className="w-3 h-3 rounded-full bg-yellow-500" />
-                    <span className="w-3 h-3 rounded-full bg-green-500" />
-                    <span className="ms-3 text-[11px] font-mono text-slate-400">
+                    <span className="h-2.5 w-2.5 rounded-full bg-neutral-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-neutral-700" />
+                    <span className="h-2.5 w-2.5 rounded-full bg-neutral-700" />
+                    <span className="ms-3 font-mono text-[10px] text-neutral-500">
                       GET /api/price/currency
                     </span>
                   </div>
                   <pre
-                    className="p-5 text-[12px] leading-6 font-mono text-slate-300 overflow-x-auto"
+                    className="overflow-x-auto p-5 font-mono text-[12px] leading-6 text-neutral-300"
                     dir="ltr"
                   >
                     {SAMPLE_JSON}
@@ -613,22 +586,19 @@ function App() {
         </section>
 
         {/* Features */}
-        <section id="features" className="py-24 bg-white">
+        <section id="features" className="border-t border-white/[0.06] py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="max-w-2xl mx-auto mb-14 text-center">
-              <span className="text-[11px] font-extrabold tracking-widest text-blue-600">
-                ویژگی‌ها
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+            <div className="mb-16 max-w-2xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
                 دریافت اطلاعات، بدون پیچیدگی اضافه
               </h2>
-              <p className="mt-3 text-sm text-slate-500 leading-8">
+              <p className="mt-4 text-sm leading-8 text-neutral-400">
                 یک رابط ساده برای دسترسی به اطلاعات قیمت و استفاده در پروژه‌های
                 نرم‌افزاری.
               </p>
             </div>
 
-            <div className="grid md:grid-cols-3 gap-5">
+            <div className="grid gap-4 md:grid-cols-3">
               {[
                 {
                   icon: "code",
@@ -648,15 +618,13 @@ function App() {
               ].map((f) => (
                 <article
                   key={f.title}
-                  className="p-7 rounded-xl border border-slate-200 bg-white transition-all hover:border-blue-200 hover:-translate-y-1"
+                  className="group rounded-xl border border-white/[0.08] bg-white/[0.02] p-8 transition-colors hover:border-white/20 hover:bg-white/[0.04]"
                 >
-                  <div className="w-11 h-11 grid place-items-center rounded-xl bg-blue-50 text-blue-600">
-                    <Icon name={f.icon} size={22} />
+                  <div className="grid h-10 w-10 place-items-center rounded-lg border border-white/10 bg-black text-neutral-300 transition-colors group-hover:text-white">
+                    <Icon name={f.icon} size={18} />
                   </div>
-                  <h3 className="mt-5 text-[15px] font-bold text-slate-900">
-                    {f.title}
-                  </h3>
-                  <p className="mt-2 text-[12px] leading-7 text-slate-500">
+                  <h3 className="mt-6 text-base font-semibold">{f.title}</h3>
+                  <p className="mt-2 text-sm leading-7 text-neutral-500">
                     {f.desc}
                   </p>
                 </article>
@@ -666,49 +634,39 @@ function App() {
         </section>
 
         {/* Endpoints */}
-        <section
-          id="endpoints"
-          className="py-24 bg-slate-50 border-y border-slate-100"
-        >
+        <section id="endpoints" className="border-t border-white/[0.06] py-24">
           <div className="mx-auto max-w-7xl px-6">
-            <div className="max-w-2xl mx-auto mb-14 text-center">
-              <span className="text-[11px] font-extrabold tracking-widest text-blue-600">
-                مستندات سرویس‌ها
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+            <div className="mb-16 max-w-2xl">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
                 سرویس‌های در دسترس
               </h2>
-              <p className="mt-3 text-sm text-slate-500 leading-8">
+              <p className="mt-4 text-sm leading-8 text-neutral-400">
                 مستندات هر سرویس را مستقیماً در Swagger یا ReDoc مشاهده کنید.
               </p>
             </div>
 
-            <div className="space-y-3.5">
+            <div className="divide-y divide-white/[0.06] overflow-hidden rounded-xl border border-white/[0.08]">
               {endpoints.map((ep) => (
                 <article
                   key={ep.title}
-                  className="flex flex-col md:flex-row md:items-center md:justify-between gap-5 p-6 rounded-xl border border-slate-200 bg-white hover:border-blue-200 transition-colors"
+                  className="flex flex-col gap-4 px-6 py-5 transition-colors hover:bg-white/[0.02] md:flex-row md:items-center md:justify-between"
                 >
-                  <div className="flex items-center gap-4 min-w-0">
-                    <div
-                      className={`w-12 h-12 shrink-0 grid place-items-center rounded-xl font-extrabold text-lg ${ep.iconClass}`}
-                    >
+                  <div className="flex min-w-0 items-center gap-4">
+                    <div className="grid h-10 w-10 shrink-0 place-items-center rounded-lg border border-white/10 bg-white/[0.02] text-neutral-300">
                       {ep.icon}
                     </div>
                     <div className="min-w-0">
-                      <div className="flex items-center gap-3">
-                        <h3 className="text-sm font-bold text-slate-800">
-                          {ep.title}
-                        </h3>
-                        <span className="px-2 py-0.5 rounded bg-green-50 text-green-700 font-mono text-[10px] font-bold">
+                      <div className="flex flex-wrap items-center gap-3">
+                        <h3 className="text-sm font-semibold">{ep.title}</h3>
+                        <span className="rounded border border-white/10 bg-white/5 px-1.5 py-0.5 font-mono text-[9px] font-medium tracking-wider text-neutral-400">
                           GET
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-500">
+                      <p className="mt-1 text-[11px] text-neutral-500">
                         {ep.desc}
                       </p>
                       <code
-                        className="inline-block mt-1 text-[11px] font-mono text-slate-500"
+                        className="mt-1.5 inline-block font-mono text-[11px] text-neutral-400"
                         dir="ltr"
                       >
                         {ep.endpoint}
@@ -716,60 +674,40 @@ function App() {
                     </div>
                   </div>
 
-                  <div className="flex items-center gap-2 ps-16 md:ps-0 md:shrink-0">
+                  <div className="flex items-center gap-2 ps-14 md:shrink-0 md:ps-0">
                     <a
                       href={ep.docs.swagger}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-md border border-slate-200 bg-white text-[11px] font-semibold text-slate-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-colors"
+                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md border border-white/10 px-3 text-[11px] font-medium text-neutral-400 transition-colors hover:border-white/25 hover:bg-white/5 hover:text-white md:flex-initial"
                     >
                       Swagger
-                      <Icon name="external" size={14} />
+                      <Icon name="external" size={12} />
                     </a>
                     <a
                       href={ep.docs.redoc}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 h-9 px-3 rounded-md border border-slate-200 bg-white text-[11px] font-semibold text-slate-600 hover:text-blue-600 hover:border-blue-200 hover:bg-blue-50 transition-colors"
+                      className="inline-flex h-8 flex-1 items-center justify-center gap-1.5 rounded-md border border-white/10 px-3 text-[11px] font-medium text-neutral-400 transition-colors hover:border-white/25 hover:bg-white/5 hover:text-white md:flex-initial"
                     >
                       ReDoc
-                      <Icon name="external" size={14} />
+                      <Icon name="external" size={12} />
                     </a>
                   </div>
                 </article>
               ))}
             </div>
-
-            <div className="mt-6 flex items-center gap-3 flex-wrap p-4 rounded-lg border border-blue-200 bg-blue-50">
-              <Icon name="book" size={19} className="text-blue-600 shrink-0" />
-              <p className="flex-1 text-[11px] leading-7 text-slate-600">
-                برای مشاهده جزئیات درخواست‌ها، پارامترها و نمونه پاسخ‌ها،
-                مستندات کامل API را بررسی کنید.
-              </p>
-              <a
-                href={DOCS.swagger}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-[11px] font-bold text-blue-700 whitespace-nowrap"
-              >
-                مشاهده مستندات
-                <Icon name="external" size={14} />
-              </a>
-            </div>
           </div>
         </section>
 
         {/* About */}
-        <section id="about" className="py-24 bg-white">
-          <div className="mx-auto max-w-5xl px-6 grid lg:grid-cols-[1.3fr_1fr] gap-14 items-center">
+        <section id="about" className="border-t border-white/[0.06] py-24">
+          <div className="mx-auto grid max-w-5xl items-center gap-16 px-6 lg:grid-cols-2">
             <div>
-              <span className="text-[11px] font-extrabold tracking-widest text-blue-600">
-                درباره پروژه
-              </span>
-              <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900">
+              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
                 درباره TGJU Scrapper
               </h2>
-              <p className="mt-5 text-sm leading-8 text-slate-500">
+              <p className="mt-6 text-sm leading-8 text-neutral-400">
                 TGJU Scrapper یک وب‌سرویس برای دریافت و ارائه اطلاعات قیمت ارز،
                 طلا و سایر داده‌های بازار در قالب JSON است. این پروژه با FastAPI
                 توسعه داده شده و دسترسی ساده به اطلاعات بازار را برای
@@ -779,36 +717,73 @@ function App() {
                 href="https://github.com/BlackIQ/tgju-api"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-6 inline-flex items-center gap-2 text-xs font-bold text-blue-600 hover:text-blue-700 transition-colors"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-white transition-colors hover:text-neutral-300"
               >
-                مشاهده سورس پروژه در GitHub
-                <Icon name="external" size={15} />
+                مشاهده سورس در GitHub
+                <Icon name="external" size={13} />
               </a>
+            </div>
+
+            <div className="flex flex-col items-center text-center lg:items-start lg:text-right">
+              <div className="group relative">
+                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-600 opacity-20 blur transition duration-500 group-hover:opacity-40"></div>
+                <img
+                  src={profileImg}
+                  alt="امیرحسین محمدی"
+                  className="relative h-36 w-36 rounded-full border border-white/10 object-cover md:h-44 md:w-44"
+                />
+              </div>
+
+              <h3 className="mt-6 text-lg font-bold text-white">
+                امیرحسین محمدی
+              </h3>
+              <p className="mt-1.5 text-sm text-neutral-500">
+                توسعه‌دهنده TGJU Scrapper
+              </p>
+
+              <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[13px] font-medium lg:justify-start">
+                <a
+                  href="https://github.com/BlackIQ"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-neutral-400 transition-colors hover:text-white"
+                >
+                  <Icon name="github" size={15} />
+                  BlackIQ
+                </a>
+                <span className="text-neutral-700">/</span>
+                <a
+                  href="https://amirhossein.info"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-neutral-400 transition-colors hover:text-white"
+                >
+                  <Icon name="external" size={15} />
+                  amirhossein.info
+                </a>
+              </div>
             </div>
           </div>
         </section>
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-slate-200 bg-slate-50 pt-8 pb-5">
-        <div className="mx-auto max-w-7xl px-6">
-          <div className="flex flex-wrap items-center justify-between gap-5 pb-6">
-            <a href="/" aria-label="TGJU Scrapper">
-              <span
-                className="text-[17px] font-extrabold text-slate-900"
-                dir="ltr"
-              >
-                TGJU <span className="text-blue-600">Scrapper</span>
+      <footer className="border-t border-white/[0.06]">
+        <div className="mx-auto max-w-7xl px-6 py-10">
+          <div className="flex flex-wrap items-center justify-between gap-6 pb-8">
+            <a href="/" dir="ltr" aria-label="TGJU Scrapper">
+              <span className="text-sm font-semibold">
+                TGJU<span className="text-neutral-500"> Scrapper</span>
               </span>
             </a>
 
-            <p className="text-[11px] text-slate-500">
+            <p className="text-[11px] text-neutral-500">
               توسعه داده شده توسط{" "}
               <a
                 href="https://amirhossein.info"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-bold text-slate-700"
+                className="font-medium text-white transition-colors hover:text-neutral-300"
               >
                 امیرحسین محمدی
               </a>
@@ -818,15 +793,17 @@ function App() {
               href="https://github.com/BlackIQ/tgju-api"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-500 hover:text-blue-600 transition-colors"
+              className="text-neutral-500 transition-colors hover:text-white"
               aria-label="GitHub repository"
             >
-              <Icon name="github" size={20} />
+              <Icon name="github" size={18} />
             </a>
           </div>
 
-          <div className="flex flex-col sm:flex-row justify-between gap-2 pt-4 border-t border-slate-200 text-[10px] text-slate-400">
-            <span>© {new Date().getFullYear()} TGJU Scrapper</span>
+          <div className="flex flex-col justify-between gap-2 border-t border-white/[0.06] pt-6 text-[10px] text-neutral-600 sm:flex-row">
+            <span className="font-mono" dir="ltr">
+              © {new Date().getFullYear()} TGJU Scrapper
+            </span>
             <span>وب‌سرویس قیمت ارز و طلا</span>
           </div>
         </div>
