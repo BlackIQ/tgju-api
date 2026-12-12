@@ -702,65 +702,87 @@ function App() {
 
         {/* About */}
         <section id="about" className="border-t border-white/[0.06] py-24">
-          <div className="mx-auto grid max-w-5xl items-center gap-16 px-6 lg:grid-cols-2">
+          <div className="mx-auto grid max-w-6xl items-center gap-16 px-6 lg:grid-cols-2 lg:gap-24">
+            {/* Project information */}
             <div>
-              <h2 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">
+              <h2 className="mt-5 text-3xl font-bold tracking-tight md:text-4xl">
                 درباره TGJU Scrapper
               </h2>
+
               <p className="mt-6 text-sm leading-8 text-neutral-400">
                 TGJU Scrapper یک وب‌سرویس برای دریافت و ارائه اطلاعات قیمت ارز،
                 طلا و سایر داده‌های بازار در قالب JSON است. این پروژه با FastAPI
-                توسعه داده شده و دسترسی ساده به اطلاعات بازار را برای
-                توسعه‌دهندگان فراهم می‌کند.
+                توسعه داده شده و با هدف فراهم کردن دسترسی ساده، سریع و قابل
+                اعتماد به اطلاعات بازار، برای استفاده در اپلیکیشن‌ها و سرویس‌های
+                نرم‌افزاری طراحی شده است.
               </p>
+
               <a
                 href="https://github.com/BlackIQ/tgju-api"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-white transition-colors hover:text-neutral-300"
+                className="mt-8 inline-flex items-center gap-2 text-[13px] font-medium text-white transition-colors hover:text-neutral-400"
               >
-                مشاهده سورس در GitHub
+                مشاهده سورس پروژه
                 <Icon name="external" size={13} />
               </a>
             </div>
 
-            <div className="flex flex-col items-center text-center lg:items-start lg:text-right">
-              <div className="group relative">
-                <div className="absolute -inset-1 rounded-full bg-gradient-to-tr from-neutral-800 to-neutral-600 opacity-20 blur transition duration-500 group-hover:opacity-40"></div>
-                <img
-                  src={profileImg}
-                  alt="امیرحسین محمدی"
-                  className="relative h-36 w-36 rounded-full border border-white/10 object-cover md:h-44 md:w-44"
-                />
-              </div>
+            {/* Developer information */}
+            <div className="relative">
+              <div className="absolute inset-0 rounded-2xl bg-white/[0.015] blur-2xl" />
+              <div className="relative rounded-2xl border border-white/[0.08] bg-white/[0.015] p-7 sm:p-9">
+                <div className="flex items-center gap-5">
+                  <img
+                    src={profileImg}
+                    alt="امیرحسین محمدی"
+                    className="h-24 w-24 shrink-0 rounded-xl object-cover sm:h-28 sm:w-28"
+                  />
 
-              <h3 className="mt-6 text-lg font-bold text-white">
-                امیرحسین محمدی
-              </h3>
-              <p className="mt-1.5 text-sm text-neutral-500">
-                توسعه‌دهنده TGJU Scrapper
-              </p>
+                  <div className="min-w-0">
+                    <span className="text-[9px] text-neutral-600">
+                      توسعه‌دهنده TGJU Scrapper
+                    </span>
 
-              <div className="mt-6 flex flex-wrap items-center justify-center gap-4 text-[13px] font-medium lg:justify-start">
-                <a
-                  href="https://github.com/BlackIQ"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-neutral-400 transition-colors hover:text-white"
-                >
-                  <Icon name="github" size={15} />
-                  BlackIQ
-                </a>
-                <span className="text-neutral-700">/</span>
-                <a
-                  href="https://amirhossein.info"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-neutral-400 transition-colors hover:text-white"
-                >
-                  <Icon name="external" size={15} />
-                  amirhossein.info
-                </a>
+                    <h3 className="mt-2 text-xl font-bold tracking-tight text-white">
+                      امیرحسین محمدی
+                    </h3>
+
+                    <p className="mt-2 text-[11px] leading-6 text-neutral-500">
+                      توسعه‌دهنده نرم‌افزار
+                      <span className="mx-1.5 text-neutral-700">·</span>
+                      با تمرکز بر بک‌اند و زیرساخت
+                    </p>
+                  </div>
+                </div>
+
+                <div className="my-7 h-px bg-white/[0.06]" />
+
+                {/* <p className="text-[13px] leading-8 text-neutral-400">
+                  سرویس‌های جالبی درست 
+                </p> */}
+
+                <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+                  <a
+                    href="https://github.com/BlackIQ"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[12px] font-medium text-neutral-400 transition-colors hover:text-white"
+                  >
+                    <Icon name="github" size={15} />
+                    گیت‌هاب
+                  </a>
+
+                  <a
+                    href="https://amirhossein.info"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 text-[12px] font-medium text-neutral-400 transition-colors hover:text-white"
+                  >
+                    <Icon name="external" size={14} />
+                    amirhossein.info
+                  </a>
+                </div>
               </div>
             </div>
           </div>
