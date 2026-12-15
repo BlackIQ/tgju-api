@@ -9,7 +9,7 @@ dependencies = [
     "asyncpg==0.32.0",
     "beautifulsoup4==4.15.0",
     "celery[redis]==5.7.0",
-    "fastapi[standard]==0.165.2",
+    "fastapi[standard]==0.168.0",
     "httpx==0.29.0",
     "orjson==3.13.0",
     "pydantic==2.14.4",
